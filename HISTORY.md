@@ -2,6 +2,10 @@
 
 Newest first.
 
+## v1.5.2 · 28 Nov 2026 — auto-scroll only on the pause screen, only downward
+- `site/main.js`: fixed the page being pulled back to the pause section while reading Pricing or anything below. The one auto-scroll now fires only while the pause button is on screen, only when the visitor arrived scrolling down, and only ever moves down. Arriving from below, or scrolling up, never triggers it.
+- `site/index.html`, `terms.html`, `privacy.html`: version numbers on the style and script links, so browsers load the new files right away instead of a cached copy.
+
 ## v1.5.1 · 28 Nov 2026 — no auto-scroll on screens with words
 - `site/main.js`: screens with text never move on by themselves, so every word can be read: the night scene's beats and "Tomorrow never comes." change only when the visitor scrolls. The one automatic step left is on the wordless pause button: 1 second after the visitor stops, the page glides slowly (2.2 s) to the next section. Any scroll, swipe, click or key press stops it.
 

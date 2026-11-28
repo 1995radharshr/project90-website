@@ -89,7 +89,9 @@
   /* If you stop scrolling here for 3 seconds, the night carries on without you:
      the clock keeps moving, one beat every 2.2 seconds, until 1:56. */
   let autoBeat = -1, lastScroll = Date.now(), lastAuto = 0, scrollBeat = 0, scrollP = 0;
-  /* v1.5.1: no automatic scrolling on screens with words. The only auto-scroll is from the wordless pause button
+  /* v1.5.2: auto-scroll happens in ONE place only: the pause button (no text) glides on to the next section
+     1 s after the visitor stops. Nothing else on the page scrolls or advances by itself.
+     v1.5.1: no automatic scrolling on screens with words. The only auto-scroll is from the wordless pause button
      to the next section, 1 s after the visitor stops. (v1.5 played the whole story by itself; too fast to read.)
      Our own smooth scrolling doesn't count as the visitor scrolling; any wheel, touch or key press stops it
      at once and hands control back. */
@@ -97,7 +99,8 @@
   let autoScrolling = false, autoAnim = 0;
   const stopAuto = () => { if (autoScrolling) { cancelAnimationFrame(autoAnim); autoScrolling = false; } lastScroll = Date.now(); };
   ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach((ev) => window.addEventListener(ev, stopAuto, { passive: true }));
-  window.addEventListener('scroll', () => { if (!autoScrolling) lastScroll = Date.now(); }, { passive: true });
+  let lastY = window.scrollY, scrollingDown = true;   // v1.5.2: auto-scroll only follows a downward scroll
+  window.addEventListener('scroll', () => { if (!autoScrolling) { lastScroll = Date.now(); scrollingDown = window.scrollY >= lastY; } lastY = window.scrollY; }, { passive: true });
   function autoScrollTo(y, ms = 1400) {
     if (reduce) return;
     const from = window.scrollY, d = y - from, t0 = performance.now();
@@ -211,7 +214,8 @@
     if (phase === 1 && !neverSince) neverSince = Date.now();
     never.classList.toggle('p1', phase >= 1);
     never.classList.toggle('p2', phase === 2);
-    if (phase === 2 && !neverMoved) neverMoved = Date.now();   // reached by scrolling or by waiting: hold, then move on
+    if (phase === 2 && !neverMoved && scrollingDown && r.bottom >= window.innerHeight - 1) neverMoved = Date.now();   // arm only when arriving downward
+    if (r.bottom < window.innerHeight - 1) neverMoved = 0;   // scrolled past it: disarm
   }
   let neverMoved = 0;
   function neverIdle() {
@@ -220,9 +224,13 @@
     if (now - lastScroll < 1000) return;
     if (!never.classList.contains('p2')) return;   // v1.5.1: the words stay until the visitor scrolls; nothing is auto-advanced
     const pauseSec = document.querySelector('.pause');                       // pause button (no text): after 1 s, move on
-    if (pauseSec && neverMoved && now - neverMoved > 1000) {
+    const r = never.getBoundingClientRect();
+    const onScreen = r.top <= 1 && r.bottom >= window.innerHeight - 1;        // v1.5.2: the pause screen is what you're looking at
+    if (!pauseSec || !neverMoved || !onScreen || !scrollingDown) return;      // never when you're elsewhere or scrolling up
+    if (now - neverMoved > 1000) {
       neverMoved = 0;
-      autoScrollTo(pauseSec.getBoundingClientRect().top + window.scrollY - 72, 2200);   // a slow, calm glide
+      const target = pauseSec.getBoundingClientRect().top + window.scrollY - 72;
+      if (target > window.scrollY) autoScrollTo(target, 2200);               // only ever downward: a slow, calm glide
     }
   }
 
