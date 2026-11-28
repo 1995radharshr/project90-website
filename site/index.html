@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project 90: the Android app that pauses distracting apps and builds habits in 90 days</title>
+<meta name="description" content="Project 90 pauses the apps you lose time to and turns the time you get back into habits. Android beta opening soon.">
+<meta name="theme-color" content="#07070d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Project 90: put the phone down, build the habit">
+<meta property="og:description" content="An Android app that pauses the apps you lose time to and turns the time you get back into habits, 90 days at a time.">
+<!-- TODO: add og:image (1200×630) and og:url once the site has its address -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Crect width='108' height='108' rx='26' fill='%233350F0'/%3E%3Crect x='19' y='19' width='19' height='19' rx='6.3' fill='%23fff'/%3E%3Crect x='44' y='19' width='19' height='19' rx='6.3' fill='%23fff'/%3E%3Crect x='69' y='19' width='19' height='19' rx='6.3' fill='%23fff'/%3E%3Crect x='19' y='44' width='19' height='19' rx='6.3' fill='%23fff'/%3E%3Crect x='44' y='44' width='19' height='19' rx='6.3' fill='%23fff'/%3E%3Crect x='70.5' y='45.5' width='16' height='16' rx='4.8' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Crect x='19' y='69' width='19' height='19' rx='6.3' fill='%23fff' fill-opacity='.28'/%3E%3Crect x='44' y='69' width='19' height='19' rx='6.3' fill='%23fff' fill-opacity='.28'/%3E%3Crect x='69' y='69' width='19' height='19' rx='6.3' fill='%23fff' fill-opacity='.28'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&amp;family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Project 90, home">
+      <svg class="appicon" viewBox="0 0 108 108" aria-hidden="true"><!-- v1.3: day-grid logo (5 done, today, 3 to come) --><rect width="108" height="108" rx="26" fill="#3350F0"/><rect x="26.5" y="26.5" width="15" height="15" rx="5.0" fill="#fff"/><rect x="46.5" y="26.5" width="15" height="15" rx="5.0" fill="#fff"/><rect x="66.5" y="26.5" width="15" height="15" rx="5.0" fill="#fff"/><rect x="26.5" y="46.5" width="15" height="15" rx="5.0" fill="#fff"/><rect x="46.5" y="46.5" width="15" height="15" rx="5.0" fill="#fff"/><rect x="68.0" y="48.0" width="12" height="12" rx="3.5" fill="none" stroke="#fff" stroke-width="3"/><rect x="26.5" y="66.5" width="15" height="15" rx="5.0" fill="#fff" fill-opacity=".28"/><rect x="46.5" y="66.5" width="15" height="15" rx="5.0" fill="#fff" fill-opacity=".28"/><rect x="66.5" y="66.5" width="15" height="15" rx="5.0" fill="#fff" fill-opacity=".28"/></svg>
+      <b>Project 90</b>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#day">The product</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-light" href="#join">Join the beta</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- 01 · The hook: it's late, and the phone is in your hand -->
+<section id="top" class="hook grain">
+  <div class="wrap">
+    <div class="hook-copy">
+      <span class="label lav chapter rise">01 · <span class="clock-blink">11:47 PM</span></span>
+      <h1 class="display h1 rise d1">You picked up your phone to check one thing.</h1>
+      <p class="lede rise d2">Keep scrolling. You know how this goes.</p>
+      <div class="pitch rise d3">
+        <span class="pitch-icon" aria-hidden="true"><i></i><i></i></span>
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <span class="label lav">Project 90 · Android app</span>
+          <p>Pauses the apps you lose time to. Turns the time you get back into habits.</p>
+        </div>
+      </div>
+      <div class="cta-row rise d4">
+        <a class="btn btn-indigo" href="#join">Join the beta</a>
+        <a class="btn btn-ghost" href="#night">See how it works</a>
+      </div>
+    </div>
+    <div class="lock-wrap" aria-hidden="true">
+      <div class="phone">
+        <div class="screen lock">
+          <div class="lock-time">11:47</div>
+          <div class="lock-date">Friday, 28 November</div>
+          <div class="notifs"></div>
+          <div class="lock-count">12 NOTIFICATIONS</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 · The night: the section stays pinned while the clock runs on -->
+<section id="night" class="night" aria-label="The evening slips away">
+  <div class="night-pin grain">
+    <div class="wrap">
+      <div class="plans">
+        <span class="label">02 · Tonight you were going to</span>
+        <div class="plan"><i></i><s>Read 20 pages</s></div>
+        <div class="plan"><i></i><s>Sleep by 11:30</s></div>
+        <div class="plan"><i></i><s>Call home</s></div>
+      </div>
+      <div class="night-clock">
+        <div class="big-clock swap">11:58</div>
+        <div class="night-line swap">Just one more minute.</div>
+        <p class="night-sub swap">The plan was to stop at midnight.</p>
+      </div>
+    </div>
+    <div class="ruler" aria-hidden="true">
+      <div class="ruler-track"><div class="ruler-fill"></div></div>
+      <div class="ruler-marks"><span class="label">11 PM</span><span class="label">12 AM</span><span class="label">1 AM</span><span class="label">2 AM</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 · The pause: everything stops -->
+<section class="pause">
+  <div class="wrap">
+    <div class="pause-bars" aria-hidden="true"><i></i><i></i></div>
+    <span class="label reveal">03 · The pause</span>
+    <h2 class="display h2 reveal" style="font-size:clamp(52px,7.6vw,108px);max-width:920px">What if your phone asked first?</h2>
+    <p class="lede reveal" style="max-width:580px">That’s Project 90. It sits between you and the apps you open without thinking, and turns the time you get back into the habits you planned.</p>
+    <div class="does reveal">
+      <div><span class="label lav">01</span><h3 class="h3">Pauses distracting apps</h3><p>Pick the apps. A pause screen with your reasons appears before they open.</p></div>
+      <div><span class="label lav">02</span><h3 class="h3">Plans your day</h3><p>A short list of habits, with times and reminders.</p></div>
+      <div><span class="label lav">03</span><h3 class="h3">Checks them for you</h3><p>Focus sessions, steps, workouts and screen time tick habits and mark them Verified.</p></div>
+      <div><span class="label lav">04</span><h3 class="h3">Runs in 90-day stretches</h3><p>Streaks, badges and a grid of the days you showed up.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · The change: same phone, a different day -->
+<section id="day" class="day">
+  <div class="wrap">
+    <div class="day-head reveal">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <span class="label lav chapter">04 · Day 23</span>
+        <h2 class="display h2">Same phone.<br>Different day.</h2>
+      </div>
+      <p>Day 23 with Project 90, from the first habit to the last.</p>
+    </div>
+
+    <div class="stage">
+    <div class="stage-pin">
+    <nav class="stage-index" aria-label="Moments of day 23">
+      <button type="button" data-moment="0">07:05</button><button type="button" data-moment="1">12:40</button><button type="button" data-moment="2">18:12</button><button type="button" data-moment="3">21:30</button>
+    </nav>
+    <div class="moment">
+      <div class="moment-copy reveal">
+        <span class="moment-time">07:05</span>
+        <h3 class="h3">Your workout ticks itself.</h3>
+        <p>Health Connect records the gym session, so the habit is marked done and Verified. Nothing to open, nothing to remember.</p>
+      </div>
+      <div class="moment-visual reveal">
+        <div class="card" role="img" aria-label="Gym, 45 minutes: done, verified by Health Connect">
+          <div style="padding:16px 18px 10px"><span class="label">Today · 07:05</span></div>
+          <div class="card-row"><span class="tick">✓</span><span style="flex:1">Gym, 45 min</span><span class="tag ok">Verified</span></div>
+          <div class="card-row"><span class="ring0"></span><span style="flex:1">Read 20 pages</span><span class="tag time">9:45 PM</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="moment">
+      <div class="moment-copy reveal">
+        <span class="moment-time">12:40</span>
+        <h3 class="h3">You reach for social media. Your phone asks first.</h3>
+        <p>A pause screen comes first: one slow breath, the reasons you wrote down, and how long you’ve already spent there today. Close it, or start a habit instead.</p>
+      </div>
+      <div class="moment-visual reveal">
+        <div class="phone" role="img" aria-label="Pause screen for a paused social media app">
+          <div class="screen pause-screen">
+            <span class="ps-caption">You opened social media</span>
+            <span class="ps-head">Take one slow breath</span>
+            <div class="breath" aria-hidden="true"></div>
+            <span class="ps-reason">“Finish my novel by March”</span>
+            <span class="ps-caption">18 of 30 min on social media today</span>
+            <div style="flex:1"></div>
+            <span class="ps-btn">▶ Start “Read 20 pages” instead</span>
+            <span class="ps-btn ghost">✕ Close social media</span>
+            <span class="ps-caption" style="opacity:.7">Open social media in 8s</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="moment">
+      <div class="moment-copy reveal">
+        <span class="moment-time">18:12</span>
+        <h3 class="h3">8,000 steps on the walk home.</h3>
+        <p>Your step counter ticks the habit when you pass your goal. The focus timer, phone down and time in an app work the same way.</p>
+      </div>
+      <div class="moment-visual reveal">
+        <div class="card" role="img" aria-label="8,214 steps of an 8,000 goal: habit ticked automatically">
+          <div style="padding:18px 18px 14px;display:flex;flex-direction:column;gap:8px">
+            <span class="label">Steps · 18:12</span>
+            <span class="display" style="font-size:64px;line-height:1">8,214</span>
+            <div class="bar"><i></i></div>
+            <span style="font-size:13px;color:#4a4f67">Goal 8,000 · ticked automatically</span>
+          </div>
+          <div class="card-row"><span class="tick">✓</span><span style="flex:1">8,000 steps</span><span class="tag ok">Verified</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="moment">
+      <div class="moment-copy reveal">
+        <span class="moment-time">21:30</span>
+        <h3 class="h3">Your day, summed up.</h3>
+        <p>Half an hour after your last habit: what you did, how each habit was checked, focus time, screen time and how often you stopped before a paused app. If a habit keeps slipping, it suggests a better time.</p>
+      </div>
+      <div class="moment-visual reveal">
+        <div class="phone" role="img" aria-label="Evening summary: 4 of 5 habits done, 1 hour 20 minutes of focus">
+          <div class="screen summary">
+            <span class="sm-sheet">Your day</span>
+            <div class="sm-hero"><span class="sm-cap">Friday, 28 November · 9:30 PM</span><span class="sm-lead">Strong day. 4 of 5 done, and your streak is 12 days.</span><span class="sm-cap">3 checked by your phone, 1 by photo.</span></div>
+            <div class="stats">
+              <div><b>4/5</b><span>Habits · 3 verified</span></div>
+              <div><b>1h 20m</b><span>Focus</span></div>
+              <div><b>2h 10m</b><span>Screen time</span></div>
+              <div><b>6</b><span>Times you stopped before a paused app</span></div>
+            </div>
+            <div class="sm-tip"><b>For tomorrow</b><span>Sketching slipped 3 times this week, always after 9 PM. Try it at 8:30, before your evening gets busy.</span><span class="sm-btn">Move Sketch to 8:30 PM</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 · Ninety days -->
+<section class="ninety">
+  <div class="wrap">
+    <div class="ninety-copy reveal">
+      <span class="label ind chapter">05 · Ninety days</span>
+      <div class="day-counter" aria-hidden="true">Day 01</div>
+      <h2 class="display h2">One day is a start.<br>Ninety is a habit.</h2>
+      <p>Every square is a day you showed up. When the ninety are done, day 91 starts the next stretch, and your streak carries on.</p>
+    </div>
+    <div class="grid90" role="img" aria-label="A grid of 90 days filling in as you scroll"></div>
+  </div>
+</section>
+
+<!-- 06 · Back to 11:47, a different ending -->
+<section class="after grain">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="label lav reveal">06 · 11:47 PM · Day 63</span>
+    <h2 class="display h1 reveal">Phone down.<br>Page 112.</h2>
+    <div class="done-chip reveal"><span class="tick">✓</span><span style="font-size:15px">Read 20 pages</span><span class="label lav">Verified · focus 32 min</span></div>
+  </div>
+</section>
+
+<section id="join" class="join">
+  <div class="wrap reveal">
+    <h2 class="display h2">Start your first 90 days</h2>
+    <p class="lede" style="max-width:520px">The beta runs on Android through Google Play and is free. Enter the Gmail address you use on Play and we’ll send you an invite.</p>
+    <!-- TODO: point this form at your sign-up service (see README) -->
+    <form id="beta-form" action="#" method="post">
+      <label class="sr-only" for="beta-email">Gmail address</label>
+      <input id="beta-email" name="email" type="email" autocomplete="email" required placeholder="you@gmail.com">
+      <button class="btn btn-light" type="submit">Request invite</button>
+    </form>
+    <p class="form-note" role="status"></p>
+  </div>
+</section>
+
+<!-- The details -->
+<div class="light">
+  <section class="section wrap" style="padding-bottom:24px">
+    <h2 class="display h2 reveal">Also in the app</h2>
+    <div class="features reveal">
+      <div><span class="label ind">01</span><h3 class="h3">Squads</h3><p>Up to 8 friends you invite. Send cheers and nudges, and see each other’s progress.</p></div>
+      <div><span class="label ind">02</span><h3 class="h3">Badges</h3><p>For your first habits, for each 90 days, and for Verified habits.</p></div>
+      <div><span class="label ind">03</span><h3 class="h3">Community</h3><p>Groups built around shared habits. Posts can’t contain links.</p></div>
+      <div><span class="label ind">04</span><h3 class="h3">Themes</h3><p>Optional looks for the app, from ₹89, paid once.</p></div>
+    </div>
+  </section>
+
+  <section id="pricing" class="section wrap">
+    <div class="pricing-head reveal">
+      <div style="display:flex;flex-direction:column;gap:14px;max-width:600px">
+        <h2 class="display h2">Pricing</h2>
+        <p style="font-size:17px;line-height:1.6">Free during the beta. After launch, both plans start with a 14-day free trial.</p>
+      </div>
+      <div class="period" role="group" aria-label="Billing period">
+        <button type="button" data-period="m" aria-pressed="true">Monthly</button>
+        <button type="button" data-period="q" aria-pressed="false">90 days</button>
+        <button type="button" data-period="y" aria-pressed="false">Yearly</button>
+      </div>
+    </div>
+    <div class="plans-grid reveal">
+      <div class="plan-card">
+        <div style="display:flex;flex-direction:column;gap:6px"><span class="label">Plan 01</span><h3 class="display" style="font-size:44px">Build</h3><p>Pause apps and track your habits.</p></div>
+        <p class="price"><b data-price="build">₹99</b><span data-per>a month</span></p>
+        <ul><li>Unlimited habits and paused apps</li><li>Reminders, focus timer and widgets</li><li>Photo check-ins and the evening summary</li><li>Squads, Community and badges</li><li>90-day and month views</li></ul>
+        <a class="btn btn-outline" href="#join">Join the beta</a>
+      </div>
+      <div class="plan-card dark">
+        <div style="display:flex;flex-direction:column;gap:6px"><span class="label lav">Plan 02</span><h3 class="display" style="font-size:44px">Transform</h3><p>Habits tick themselves.</p></div>
+        <p class="price"><b data-price="transform">₹199</b><span data-per>a month</span></p>
+        <ul><li>Everything in Build</li><li>Auto-tick, marked Verified: focus timer, steps, Health Connect, app time, phone down</li><li>Your own categories and colours</li><li>Colour Pack for ₹67</li></ul>
+        <a class="btn btn-light" href="#join">Join the beta</a>
+      </div>
+    </div>
+    <p class="fine">Prices include taxes. Billed through Google Play; cancel any time. During the 14-day trial you get every Transform feature.</p>
+  </section>
+
+  <section class="section wrap data" style="padding-top:24px">
+    <div class="reveal" style="flex:1 1 320px;display:flex;flex-direction:column;gap:14px">
+      <h2 class="display h2">Your data stays yours</h2>
+      <a href="privacy.html" style="font-weight:600;font-size:16px;padding:8px 0">Read the Privacy Policy</a>
+    </div>
+    <div class="data-grid reveal">
+      <div><h3>Stays on your phone</h3><p>Screen time, app use, steps, Health Connect readings and photos are never uploaded.</p></div>
+      <div><h3>Backed up</h3><p>Habits, progress and settings are stored in Mumbai, so they restore on a new phone.</p></div>
+      <div><h3>Not sold</h3><p>No ads, no analytics and no tracking tools.</p></div>
+      <div><h3>Yours to delete</h3><p>Delete your account in the app; cloud data is removed within 30 days.</p></div>
+    </div>
+  </section>
+
+  <section id="faq" class="section wrap faq" style="padding-top:24px">
+    <h2 class="display h2 reveal" style="margin-bottom:24px">FAQ</h2>
+    <div style="border-top:1px solid var(--line)">
+      <details><summary>Does it block apps?</summary><p>No. A pause screen comes first, with a slow breath and your reasons. If you still want in, you can open the app for a few minutes, a set number of times a day.</p></details>
+      <details><summary>Why 90 days?</summary><p>It’s long enough for a routine to settle. When one 90 days ends, the next starts and your streak continues.</p></details>
+      <details><summary>What happens to my photos?</summary><p>They stay on your phone and are deleted after 7 days. They’re never uploaded.</p></details>
+      <details><summary>Is there an iPhone app?</summary><p>Not yet. Project 90 is Android only for now.</p></details>
+      <details><summary>What does the beta cost?</summary><p>Nothing. All features are open and nothing is charged.</p></details>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <a class="brand" href="#top"><svg class="appicon" viewBox="0 0 108 108" aria-hidden="true"><!-- v1.3: day-grid logo (5 done, today, 3 to come) --><rect width="108" height="108" rx="26" fill="#3350F0"/><rect x="26.5" y="26.5" width="15" height="15" rx="5.0" fill="#fff"/><rect x="46.5" y="26.5" width="15" height="15" rx="5.0" fill="#fff"/><rect x="66.5" y="26.5" width="15" height="15" rx="5.0" fill="#fff"/><rect x="26.5" y="46.5" width="15" height="15" rx="5.0" fill="#fff"/><rect x="46.5" y="46.5" width="15" height="15" rx="5.0" fill="#fff"/><rect x="68.0" y="48.0" width="12" height="12" rx="3.5" fill="none" stroke="#fff" stroke-width="3"/><rect x="26.5" y="66.5" width="15" height="15" rx="5.0" fill="#fff" fill-opacity=".28"/><rect x="46.5" y="66.5" width="15" height="15" rx="5.0" fill="#fff" fill-opacity=".28"/><rect x="66.5" y="66.5" width="15" height="15" rx="5.0" fill="#fff" fill-opacity=".28"/></svg><b style="font-size:22px">Project 90</b></a>
+        <span>© 2026 [Legal owner: your name or company]</span>
+        <span>Support: [support email] · Grievance Officer: Team Project 90, [grievance email]</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px 20px;align-items:flex-start">
+        <a href="terms.html" style="padding:8px 0">Terms &amp; Conditions</a>
+        <a href="privacy.html" style="padding:8px 0">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+</main>
+<script src="main.js" defer></script>
+</body>
+</html>

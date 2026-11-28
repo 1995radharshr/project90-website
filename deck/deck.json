@@ -1,0 +1,7 @@
+{"v":5,"createdOnFiles":{"v":1,"at":"2026-11-28T05:30:50Z"},"lists":"css","format":{"v":1,"shared":["project/deck.css"]},
+"title":"Project 90 · Beta pitch",
+"order":["cover","problem","idea","how","pause","verified","ninety","privacy","plans","status","ask","close"],
+"sections":{"s1":{"description":"Who we are","start":"cover"},"s2":{"description":"The problem and the idea","start":"problem"},"s3":{"description":"How the app works","start":"how"},"s4":{"description":"Trust and plans","start":"privacy"},"s5":{"description":"Where we are and what we need from beta testers","start":"status"}},
+"cover":"cover",
+"faces":{"big-shoulders-display":{"family":"Big Shoulders Display","href":"https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700..900&display=swap"},"geist":{"family":"Geist","href":"https://fonts.googleapis.com/css2?family=Geist:wght@400;600&display=swap"}},
+"designSystems":[]}
