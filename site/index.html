@@ -38,29 +38,44 @@
 <!-- 01 · The hook: it's late, and the phone is in your hand -->
 <section id="top" class="hook grain">
   <div class="wrap">
+    <!-- v1.4: product first. The hero says what Project 90 is and shows the pause working;
+         the late-night story starts just below ("01 · 11:47 PM"). -->
     <div class="hook-copy">
+      <!-- v1.4: the story opens the page (chapter 01), the card says what Project 90 is, one clear action.
+           The phone carries it on: notifications pile up, one is tapped, and the pause appears. -->
       <span class="label lav chapter rise">01 · <span class="clock-blink">11:47 PM</span></span>
       <h1 class="display h1 rise d1">You picked up your phone to check one thing.</h1>
       <p class="lede rise d2">Keep scrolling. You know how this goes.</p>
       <div class="pitch rise d3">
         <span class="pitch-icon" aria-hidden="true"><i></i><i></i></span>
-        <div style="display:flex;flex-direction:column;gap:4px">
+        <div class="pitch-text">
           <span class="label lav">Project 90 · Android app</span>
-          <p>Pauses the apps you lose time to. Turns the time you get back into habits.</p>
+          <p>Puts a pause before the apps you lose time to, and turns the time you get back into habits.</p>
         </div>
       </div>
       <div class="cta-row rise d4">
-        <a class="btn btn-indigo" href="#join">Join the beta</a>
+        <a class="btn btn-indigo btn-big" href="#join">Join the free beta</a>
         <a class="btn btn-ghost" href="#night">See how it works</a>
       </div>
+      <p class="cta-note rise d4">Free for 14 days on Android 8 or newer. Nothing is ever locked.</p>
     </div>
     <div class="lock-wrap" aria-hidden="true">
-      <div class="phone">
+      <div class="phone lock-phone">
         <div class="screen lock">
           <div class="lock-time">11:47</div>
           <div class="lock-date">Friday, 28 November</div>
           <div class="notifs"></div>
           <div class="lock-count">12 NOTIFICATIONS</div>
+          <!-- v1.4: every few seconds a paused app is opened and the pause screen appears over it -->
+          <div class="hero-pause">
+            <span class="ps-caption">You opened social media</span>
+            <span class="ps-head">Take one slow breath</span>
+            <div class="breath" aria-hidden="true"></div>
+            <span class="ps-reason">“Finish my novel by March”</span>
+            <div style="flex:1"></div>
+            <span class="ps-btn">▶ Start “Read 20 pages” instead</span>
+            <span class="ps-btn ghost">✕ Close social media</span>
+          </div>
         </div>
       </div>
     </div>
@@ -73,9 +88,11 @@
     <div class="wrap">
       <div class="plans">
         <span class="label">02 · Tonight you were going to</span>
-        <div class="plan"><i></i><s>Read 20 pages</s></div>
-        <div class="plan"><i></i><s>Sleep by 11:30</s></div>
-        <div class="plan"><i></i><s>Call home</s></div>
+        <!-- v1.4: plans are left undone, not crossed off (a strike-through read as "completed") -->
+        <div class="plan"><i></i><span class="pt">Read 20 pages</span><em>Not started</em></div>
+        <div class="plan"><i></i><span class="pt">Sleep by 11:30</span><em>Missed</em></div>
+        <div class="plan"><i></i><span class="pt">Call home</span><em>Too late now</em></div>
+        <span class="plan-count label">0 of 3 done</span>
       </div>
       <div class="night-clock">
         <div class="big-clock swap">11:58</div>
@@ -90,10 +107,19 @@
   </div>
 </section>
 
+<!-- v1.5 · Between the night and the pause: a full screen that says "Tomorrow never comes.", then turns into
+     a pause button. Scroll moves it on; if you stop scrolling, it moves on by itself after a moment. -->
+<section class="never" aria-label="Tomorrow never comes.">
+  <div class="never-pin">
+    <p class="never-line display" aria-hidden="true"><span>Tomorrow</span> <span>never</span> <span>comes.</span></p>
+    <div class="never-pause" aria-hidden="true"><i></i><i></i></div>
+  </div>
+</section>
+
 <!-- 03 · The pause: everything stops -->
 <section class="pause">
   <div class="wrap">
-    <div class="pause-bars" aria-hidden="true"><i></i><i></i></div>
+    <!-- v1.5: the pause button is shown once, full screen, in the "Tomorrow never comes." section above -->
     <span class="label reveal">03 · The pause</span>
     <h2 class="display h2 reveal" style="font-size:clamp(52px,7.6vw,108px);max-width:920px">What if your phone asked first?</h2>
     <p class="lede reveal" style="max-width:580px">That’s Project 90. It sits between you and the apps you open without thinking, and turns the time you get back into the habits you planned.</p>

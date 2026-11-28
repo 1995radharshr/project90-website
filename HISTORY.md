@@ -2,6 +2,16 @@
 
 Newest first.
 
+## v1.5 · 28 Nov 2026 — "Tomorrow never comes.", the story plays itself
+- `site/index.html`, `site/styles.css`, `site/main.js`: a full-screen moment after the night scene: "Tomorrow never comes." appears word by word, then turns into the pause button. The pause section no longer has its own pause bars, so the button appears once.
+- `site/main.js`: when a visitor stops scrolling, the story plays itself: each night beat holds for its reading time, then the page glides to "Tomorrow never comes.", the pause button, and the pause section. Any scroll, swipe, click or key press stops it at once. Off when Reduce motion is on.
+
+## v1.4 · 28 Nov 2026 — hero, unfinished plans, every screen size
+- Hero: the story opening ("You picked up your phone to check one thing.") with tighter spacing, a clearer Project 90 card, "Join the free beta", and "Free for 14 days on Android 8 or newer. Nothing is ever locked."
+- Hero phone: app symbols on notifications, a screen glow; every 10 seconds a social media notification is tapped and the pause screen slides up.
+- The hero fits the first screen on every device tested (320 px phones to Full HD, tablets, phones held sideways); the menu stays on one line on small phones; pricing cards fit 320 px screens.
+- "Tonight you were going to": plans are left undone (dimmed, dashed circle, "Not started", "Missed", "Too late now", then "0 of 3 done") instead of crossed out.
+
 ## v1.3.2 · 28 Nov 2026 — published on GitHub Pages
 - `.github/workflows/pages.yml` (new): publishes `site/` to https://1995radharshr.github.io/project90-website/ on every push to `main`.
 

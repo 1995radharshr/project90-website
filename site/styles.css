@@ -43,6 +43,29 @@ section[id] { scroll-margin-top: 84px; }
 /* ---------- type ---------- */
 .display { font-family: var(--display); font-weight: 900; line-height: .9; letter-spacing: -.005em; }
 .h1 { font-size: clamp(54px, 8vw, 116px); }
+/* v1.4: hero headline a touch smaller with more line space, so descenders no longer touch the line below */
+.hook .h1 { font-size: clamp(54px, 7.2vw, 108px); line-height: .94; max-width: 9.5em; }   /* v1.4: promise headline */
+.hook .h1-turn { display: block; color: var(--lavender); }
+.hook .lede { max-width: 520px; font-size: clamp(19px, 1.7vw, 22px); color: #c9ccdc; }
+.cta-note { margin-top: -12px; color: #a9adc4; }
+/* v1.4 hero: three plain points, each with a small picture of the feature */
+.hero-points { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; max-width: 560px; }
+.hero-points li { display: flex; gap: 14px; align-items: center; }
+.hero-points li > span:last-child { display: flex; flex-direction: column; gap: 2px; font-size: 15px; color: #a9adc4; line-height: 1.4; }
+.hero-points b { color: #fff; font-size: 16px; font-weight: 600; }
+.hp-ic { width: 44px; height: 44px; border-radius: 13px; flex: none; background: rgba(51,80,240,.22); border: 1px solid rgba(130,150,255,.35); display: flex; align-items: center; justify-content: center; gap: 4px; }
+.hp-ic i { display: block; width: 5px; height: 16px; border-radius: 2px; background: #8296ff; }
+.hp-ic.hp-check::after { content: ""; width: 14px; height: 8px; border-left: 3px solid #8296ff; border-bottom: 3px solid #8296ff; transform: translateY(-2px) rotate(-45deg); }
+.hp-ic.grid { display: grid; grid-template-columns: repeat(3, 7px); gap: 3px; align-content: center; justify-content: center; }
+.hp-ic.grid i { width: 7px; height: 7px; border-radius: 2px; }
+.hp-ic.grid i.t { background: none; box-shadow: inset 0 0 0 1.5px #8296ff; }
+.hp-ic.grid i.f { opacity: .3; }
+/* the pause screen slides over the lock screen, holds, then slides away (loop driven by main.js) */
+.hero-pause { position: absolute; inset: 0; background: #0a0b0e; padding: 52px 18px 20px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px;
+  transform: translateY(102%); transition: transform .6s cubic-bezier(.2,.8,.2,1); z-index: 2; }
+.lock.paused .hero-pause { transform: none; }
+.story-cue { max-width: var(--wrap); margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: baseline; padding-top: 28px; padding-bottom: 44px; border-top: 1px solid rgba(255,255,255,.08); color: #c9ccdc; font-size: 16px; text-decoration: none; position: relative; }
+.story-cue:hover span:last-child { color: #fff; }
 .h2 { font-size: clamp(42px, 5.6vw, 76px); line-height: .95; font-weight: 800; }
 .h3 { font-family: var(--display); font-weight: 800; font-size: clamp(30px, 3vw, 40px); line-height: 1; }
 .label { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
@@ -76,7 +99,11 @@ section[id] { scroll-margin-top: 84px; }
 
 /* ---------- 01 hook ---------- */
 .hook { position: relative; overflow: hidden; background: radial-gradient(110% 80% at 75% 0%, #141a45 0%, var(--ink) 62%); }
-.hook .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 64px; padding-top: 140px; padding-bottom: 120px; }
+.hook .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 56px; padding-top: 112px; padding-bottom: 56px; }
+/* v1.4: on laptops the whole hero (text, buttons, phone) fits the first screen */
+@media (min-width: 900px) { .hook .wrap { min-height: calc(100svh - 92px); box-sizing: border-box; padding-top: 96px; padding-bottom: 32px; } }
+
+.btn-big { padding-left: 30px; padding-right: 30px; font-size: 17px; }
 .hook-copy { flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px; }
 .clock-blink::after { content: "_"; animation: blink 1.6s steps(1) infinite; }
 .pitch { display: flex; align-items: center; gap: 16px; padding: 16px 22px 16px 16px; border-radius: 22px; background: rgba(51,80,240,.16); border: 1px solid rgba(130,150,255,.32); max-width: 560px; }
@@ -87,7 +114,10 @@ section[id] { scroll-margin-top: 84px; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 
 /* the lock screen */
-.lock-wrap { flex: 1 1 320px; display: flex; justify-content: center; }
+.lock-wrap { flex: 1 1 320px; display: flex; justify-content: center; position: relative; }
+/* v1.4: the screen's glow in a dark room */
+.lock-wrap::before { content: ""; position: absolute; inset: 8% 10%; background: radial-gradient(closest-side, rgba(51,80,240,.38), transparent); filter: blur(30px); z-index: 0; }
+.lock-phone { position: relative; z-index: 1; box-shadow: 0 40px 80px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.06); }
 .phone { width: 300px; height: 620px; border-radius: 46px; background: #000; padding: 11px; box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 50px 100px -30px rgba(0,0,0,.8); flex: none; }
 .screen { width: 100%; height: 100%; border-radius: 36px; overflow: hidden; display: flex; flex-direction: column; position: relative; }
 .lock { background: radial-gradient(120% 70% at 50% 0%, #1d2459, #0b0a1c 70%); padding: 46px 14px 20px; align-items: center; }
@@ -95,7 +125,7 @@ section[id] { scroll-margin-top: 84px; }
 .lock-date { font-size: 14px; color: #d5d7e5; margin-top: 4px; }
 .notifs { width: 100%; margin-top: 34px; display: flex; flex-direction: column; gap: 8px; }
 .notif { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 18px; background: rgba(255,255,255,.12); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); opacity: 0; transform: translateY(-16px) scale(.97); animation: drop .55s cubic-bezier(.2,.8,.2,1) forwards; }
-.notif .ic { width: 32px; height: 32px; border-radius: 9px; flex: none; }
+.notif .ic { width: 32px; height: 32px; border-radius: 9px; flex: none; display: grid; place-items: center; }
 .notif .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
 .notif b { font-size: 13px; }
 .notif span { font-size: 12.5px; color: #c9ccdc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -109,9 +139,17 @@ section[id] { scroll-margin-top: 84px; }
 .plans { flex: 1 1 300px; display: flex; flex-direction: column; gap: 22px; }
 .plan { display: flex; align-items: center; gap: 14px; font: 800 clamp(26px, 2.6vw, 34px)/1 var(--display); transition: opacity .5s, color .5s; }
 .plan i { width: 26px; height: 26px; border-radius: 50%; border: 2px solid currentColor; flex: none; }
-.plan s { text-decoration-thickness: 3px; text-decoration-color: transparent; transition: text-decoration-color .5s; }
-.plan.lost { opacity: .22; }
-.plan.lost s { text-decoration-color: currentColor; }
+/* v1.4: a plan the night took is left undone: dimmed, its circle still empty (dashed), and a quiet amber note.
+   No strike-through: that read as "done". */
+.plan { flex-wrap: wrap; row-gap: 6px; }
+.plan i { transition: border-color .5s, opacity .5s; }
+.plan em { font: 500 12px/1 var(--mono); font-style: normal; letter-spacing: .08em; text-transform: uppercase; color: #F5B54A;
+  border: 1px solid rgba(245,181,74,.45); border-radius: 999px; padding: 6px 10px; opacity: 0; transform: translateX(-8px); transition: opacity .45s, transform .45s; }
+.plan.lost { color: rgba(243,244,247,.42); }
+.plan.lost i { border-style: dashed; opacity: .7; }
+.plan.lost em { opacity: 1; transform: none; }
+.plan-count { color: #F5B54A; opacity: 0; transition: opacity .5s; }
+.plan-count.on { opacity: 1; }
 .night-clock { flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
 .big-clock { font: 900 clamp(96px, 15vw, 210px)/.82 var(--display); font-variant-numeric: tabular-nums; }
 .night-line { font: 800 clamp(32px, 3.6vw, 48px)/1 var(--display); min-height: 1em; }
@@ -195,7 +233,7 @@ section[id] { scroll-margin-top: 84px; }
 .period { display: flex; gap: 4px; background: #e4e6ef; padding: 4px; border-radius: 999px; }
 .period button { border: 0; cursor: pointer; font: 600 15px var(--body); min-height: 44px; padding: 0 18px; border-radius: 999px; background: transparent; color: var(--text-3); }
 .period button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 2px 6px rgba(7,7,13,.08); }
-.plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 36px; }
+.plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));   /* v1.4: fits 320 px screens */ gap: 20px; margin-top: 36px; }
 .plan-card { border-radius: 26px; padding: 34px; display: flex; flex-direction: column; gap: 20px; background: #fff; border: 1px solid var(--line); }
 .plan-card.dark { background: var(--ink); color: #fff; border: 0; }
 .plan-card.dark p, .plan-card.dark li { color: #c9ccdc; }
@@ -316,3 +354,86 @@ section[id] { scroll-margin-top: 84px; }
 .sm-tip b { color: #101318; font-size: 14px; }
 .sm-btn { align-self: stretch; text-align: center; margin-top: 4px; padding: 9px 0; border-radius: 12px; background: #e6eafe; color: #3350f0; font-weight: 600; }
 @keyframes breath { 50% { transform: scale(1.18); } }
+
+/* v1.4: the notification that gets "tapped" before the pause appears */
+.notif.tapped { background: rgba(130,150,255,.32); box-shadow: 0 0 0 2px #8296ff; transform: scale(.97); transition: transform .2s, box-shadow .2s, background .2s; }
+.notif .tap-dot { position: absolute; right: 26%; top: 50%; width: 26px; height: 26px; margin-top: -13px; border-radius: 50%; background: rgba(255,255,255,.55); animation: tapdot .6s ease-out forwards; pointer-events: none; }
+.notif { position: relative; }
+@keyframes tapdot { from { transform: scale(.4); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+
+/* ---------- v1.4: hero fits the first screen on every device ----------
+   Type and spacing scale with the screen's height as well as its width (svh = visible screen height),
+   so the label, headline, line, buttons and note are always above the fold. The phone is scaled by main.js. */
+.hook .wrap { min-height: calc(100svh - 72px); box-sizing: border-box; align-content: center;
+  padding-top: clamp(84px, 12svh, 120px); padding-bottom: clamp(20px, 4svh, 48px); gap: clamp(24px, 5vw, 56px); }
+.hook-copy { gap: clamp(12px, 2.6svh, 28px); }
+.hook .h1 { font-size: clamp(36px, min(7.2vw, 10svh), 108px); }
+.hook .lede { font-size: clamp(15px, min(1.7vw, 2.3svh), 22px); line-height: 1.5; }
+.hook .btn { min-height: 44px; }
+.cta-note { margin-top: 0; }
+.lock-phone { zoom: var(--hz, 1); }
+/* phones and narrow tablets: text and buttons fill the first screen; the phone mockup follows */
+@media (max-width: 899px) {
+  .hook .wrap { min-height: 0; padding-top: 0; }
+  .hook-copy { min-height: calc(100svh - 72px); justify-content: center; padding-top: 72px; box-sizing: border-box; }
+  .hook .h1 { font-size: clamp(36px, min(11vw, 7.4svh), 72px); }
+  .hook .lede { font-size: clamp(15px, min(4.2vw, 2.2svh), 19px); }
+  .cta-row .btn { flex: 1 1 160px; justify-content: center; }
+}
+/* short landscape phones: keep it to the essentials */
+@media (max-height: 480px) and (orientation: landscape) {
+  .hook-copy { min-height: 0; padding-top: 84px; }
+  .hook .cta-note { display: none; }
+}
+
+/* v1.4: the menu bar stays on one line on small phones (it wrapped at 360 px and covered the hero label) */
+.nav .wrap { flex-wrap: nowrap; }
+@media (max-width: 400px) {
+  .nav .brand b { font-size: 17px; }
+  .nav .appicon { width: 30px; height: 30px; }
+  .nav .nav-links .btn { padding: 8px 14px; font-size: 14px; white-space: nowrap; }
+}
+/* v1.4: hero buttons stack on narrow phones (text no longer wraps inside them); capped width when wide */
+.hook .cta-row .btn { white-space: nowrap; }
+@media (max-width: 899px) { .hook .cta-row .btn { flex: 0 1 auto; min-width: 180px; } }
+@media (max-width: 480px) { .hook .cta-row { flex-direction: column; align-items: stretch; } .hook .cta-row .btn { width: 100%; } }
+
+/* v1.4: small or short screens get a smaller headline so the longer hero copy still fits the first screen */
+@media (max-width: 899px) and (max-height: 700px) { .hook .h1 { font-size: clamp(30px, min(9.4vw, 6.4svh), 56px); } .hook .lede { font-size: 15px; } }
+@media (max-height: 480px) and (orientation: landscape) { .hook .h1 { font-size: clamp(28px, 8svh, 40px); } .hook .lede { display: none; } }
+
+/* v1.4: the note under the hero buttons is a plain sentence, not a row of shouted tags */
+.hook .cta-note { font-size: 14px; color: #a9adc4; letter-spacing: 0; text-transform: none; }
+
+/* v1.4 refine: story headline. Slightly more line space so the p and y tails clear the line below. */
+.hook .h1 { line-height: .97; }
+.hook .lede { color: #c9ccdc; }
+.pitch-text { display: flex; flex-direction: column; gap: 4px; }
+@media (max-width: 480px) { .pitch { padding: 14px; gap: 12px; } .pitch-icon { width: 44px; height: 44px; border-radius: 13px; } .pitch p { font-size: 15px; } }
+
+/* ---------- v1.5: "Tomorrow never comes." -> pause button (full screen, pinned while you scroll) ---------- */
+.never { position: relative; height: 240vh; background: #000; }
+.never-pin { position: sticky; top: 0; height: 100svh; display: grid; place-items: center; overflow: hidden;
+  background: radial-gradient(70% 60% at 50% 50%, #12142b, #000 70%); transition: background .8s; }
+.never.p2 .never-pin { background: #000; }
+.never-line, .never-pause { grid-area: 1 / 1; }
+.never-line { margin: 0; padding: 0 24px; text-align: center; font-size: clamp(56px, min(13vw, 22svh), 220px); line-height: .92; color: #fff; }
+.never-line span { display: inline-block; opacity: 0; transform: translateY(28px); filter: blur(6px);
+  transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1), filter .7s ease; }
+.never-line span:nth-child(2) { transition-delay: .35s; color: var(--lavender); }
+.never-line span:nth-child(3) { transition-delay: .7s; }
+.never.p1 .never-line span { opacity: 1; transform: none; filter: none; }
+/* phase 2: the words fall away and the two bars of a pause button take their place */
+.never.p2 .never-line span { opacity: 0; transform: scale(.92); filter: blur(10px); transition-delay: 0s; }
+.never-pause { display: flex; gap: 26px; opacity: 0; transform: scale(.4); transition: opacity .6s ease .2s, transform .8s cubic-bezier(.2,1.4,.4,1) .2s; }
+.never-pause i { display: block; width: 36px; height: 156px; border-radius: 10px; background: #fff; }
+.never.p2 .never-pause { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .never { height: auto; }
+  .never-pin { position: relative; height: auto; padding: 120px 0; gap: 48px; grid-template-rows: auto auto; }
+  .never-line, .never-pause { grid-area: auto; }
+  .never-line span, .never-pause { opacity: 1 !important; transform: none !important; filter: none !important; }
+}
+
+/* v1.5: the pause section follows the full-screen pause button directly, so it starts closer to the top */
+.pause { padding-top: 8px; }

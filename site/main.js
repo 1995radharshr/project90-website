@@ -29,17 +29,47 @@
     ['#F0A033', 'Video', 'A creator you watch went live'],
     ['#4CC38A', 'Messages', 'Rahul: did you see this?'],
   ];
+  // v1.4: a simple glyph on each notification icon, so they read as apps rather than coloured squares
+  const G = (d) => `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  const GLYPH = {
+    'Social media': G('<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 12 5.5 5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/>'),
+    'Video': G('<path d="M8 5.5v13l10-6.5z" fill="#fff"/>'),
+    'Messages': G('<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/>'),
+    'News': G('<path d="M5 5h11v14H6a1 1 0 0 1-1-1z"/><path d="M16 9h3v9a1 1 0 0 1-1 1h-2"/><path d="M8 9h5M8 13h5"/>'),
+  };
   let n = 0, shown = 0;
   function push() {
     const [c, app, text] = pool[n % pool.length]; n++; shown++;
     const el = document.createElement('div');
     el.className = 'notif';
-    el.innerHTML = `<span class="ic" style="background:${c}"></span><span class="tx"><b>${app}</b><span>${text}</span></span><time>now</time>`;
+    el.innerHTML = `<span class="ic" style="background:${c}">${GLYPH[app] || ''}</span><span class="tx"><b>${app}</b><span>${text}</span></span><time>now</time>`;
     notifs.prepend(el);
     while (notifs.children.length > 5) notifs.lastElementChild.remove();
     if (count) count.textContent = `${shown + 11} NOTIFICATIONS`;
+    return el;
   }
   if (notifs) { for (let i = 0; i < 3; i++) setTimeout(push, 700 + i * 450); if (!reduce) setInterval(push, 2600); }
+  /* v1.4: hero loop. Notifications pile up for a few seconds, then a paused app is opened and the pause screen
+     slides up over the lock screen, holds, and slides away again. Reduced motion: the lock screen stays. */
+  /* v1.4: scale the hero phone to the screen height on wide screens, so it always fits beside the text */
+  const heroPhone = document.querySelector('.lock-phone');
+  const fitPhone = () => { if (!heroPhone) return;
+    const z = window.innerWidth >= 900 ? Math.min(1, Math.max(.55, (window.innerHeight - 150) / 642)) : Math.min(1, (window.innerWidth - 48) / 322);
+    heroPhone.style.setProperty('--hz', z.toFixed(3)); };
+  fitPhone(); window.addEventListener('resize', fitPhone);
+  const lockScr = document.querySelector('.lock');
+  if (lockScr && !reduce) {
+    // a social media notification arrives, is tapped, and the pause screen appears instead of the app
+    const cycle = () => {
+      let soc = null;
+      setTimeout(() => { n = 0; soc = push(); }, 2200);                            // pool[0] is the social media one
+      setTimeout(() => { const f = soc; if (!f || !f.isConnected) return; f.classList.add('tapped');
+        const d = document.createElement('i'); d.className = 'tap-dot'; f.appendChild(d); }, 3300);
+      setTimeout(() => lockScr.classList.add('paused'), 3800);
+      setTimeout(() => { lockScr.classList.remove('paused'); notifs.querySelectorAll('.tapped').forEach((e) => e.classList.remove('tapped')); }, 8800);
+    };
+    cycle(); setInterval(cycle, 10000);
+  }
 
   /* The night: while this section is pinned, the clock runs and tonight's plans fade */
   const night = document.querySelector('.night');
@@ -47,6 +77,7 @@
   const line = document.querySelector('.night-line');
   const sub = document.querySelector('.night-sub');
   const plans = [...document.querySelectorAll('.plan')];
+  const planCount = document.querySelector('.plan-count');
   const fill = document.querySelector('.ruler-fill');
   const beats = [
     { t: '11:58', l: 'Just one more minute.', s: 'The plan was to stop at midnight.' },
@@ -58,7 +89,28 @@
   /* If you stop scrolling here for 3 seconds, the night carries on without you:
      the clock keeps moving, one beat every 2.2 seconds, until 1:56. */
   let autoBeat = -1, lastScroll = Date.now(), lastAuto = 0, scrollBeat = 0, scrollP = 0;
-  window.addEventListener('scroll', () => { lastScroll = Date.now(); }, { passive: true });
+  /* v1.5: the story plays itself when the visitor stops scrolling, paced by how long each line takes to read.
+     Our own smooth scrolling doesn't count as the visitor scrolling; any wheel, touch or key press stops it
+     at once and hands control back. */
+  const readMs = (text) => Math.max(1600, 700 + text.split(/\s+/).length * 300);   // ~200 words a minute, plus a beat
+  let autoScrolling = false, autoAnim = 0;
+  const stopAuto = () => { if (autoScrolling) { cancelAnimationFrame(autoAnim); autoScrolling = false; } lastScroll = Date.now(); };
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach((ev) => window.addEventListener(ev, stopAuto, { passive: true }));
+  window.addEventListener('scroll', () => { if (!autoScrolling) lastScroll = Date.now(); }, { passive: true });
+  function autoScrollTo(y, ms = 1400) {
+    if (reduce) return;
+    const from = window.scrollY, d = y - from, t0 = performance.now();
+    if (Math.abs(d) < 4) return;
+    autoScrolling = true;
+    const ease = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const step = (now) => {
+      if (!autoScrolling) return;
+      const t = Math.min(1, (now - t0) / ms);
+      window.scrollTo(0, from + d * ease(t));
+      if (t < 1) autoAnim = requestAnimationFrame(step); else { autoScrolling = false; lastScroll = Date.now() - 100000; }
+    };
+    autoAnim = requestAnimationFrame(step);
+  }
   function setBeat(i) {
     if (i === beatNow) return; beatNow = i;
     [clock, line, sub].forEach((el) => el.classList.add('out'));
@@ -67,6 +119,7 @@
       [clock, line, sub].forEach((el) => el.classList.remove('out'));
     }, reduce ? 0 : 180);
     plans.forEach((p, k) => p.classList.toggle('lost', k < i));
+    if (planCount) planCount.classList.toggle('on', i >= plans.length);   // v1.4: "0 of 3 done" once the night is gone
   }
   function onNight() {
     if (!night) return;
@@ -88,9 +141,14 @@
     const r = night.getBoundingClientRect();
     const pinned = r.top <= 0 && r.bottom >= window.innerHeight;
     const now = Date.now();
-    if (!pinned || now - lastScroll < 3000 || now - lastAuto < 2200) return;
+    if (!pinned || autoScrolling || now - lastScroll < 3000) return;
     const cur = Math.max(scrollBeat, autoBeat);
-    if (cur >= beats.length - 1) return;
+    const hold = cur >= 0 ? readMs(beats[cur].l + ' ' + beats[cur].s) : 0;   // v1.5: paced by what's on screen
+    if (now - lastAuto < hold) return;
+    if (cur >= beats.length - 1) {                                            // the night is over: on to the next screen
+      if (never) { lastAuto = now; autoScrollTo(never.getBoundingClientRect().top + window.scrollY + 2, 1600); }
+      return;
+    }
     autoBeat = cur + 1; lastAuto = now; showNight();
   }
 
@@ -141,10 +199,42 @@
     window.scrollTo({ top: top + span * (k + 0.5) / moments.length, behavior: reduce ? 'auto' : 'smooth' });
   }));
 
+  /* v1.5: "Tomorrow never comes." While the section is pinned, scrolling moves it from the words (phase 1)
+     to the pause button (phase 2). If you stop scrolling on the words for 2.5 s, it moves on by itself. */
+  const never = document.querySelector('.never');
+  let neverAuto = false, neverSince = 0;
+  function onNever() {
+    if (!never) return;
+    const r = never.getBoundingClientRect();
+    const total = never.offsetHeight - window.innerHeight;
+    const p = Math.min(1, Math.max(0, -r.top / total));
+    if (r.top > window.innerHeight * 0.4) { neverAuto = false; neverSince = 0; neverMoved = 0; }   // above it again: start over
+    const phase = r.top > window.innerHeight * 0.4 ? 0 : (p >= .55 || neverAuto) ? 2 : 1;
+    if (phase === 1 && !neverSince) neverSince = Date.now();
+    never.classList.toggle('p1', phase >= 1);
+    never.classList.toggle('p2', phase === 2);
+    if (phase === 2 && !neverMoved) neverMoved = Date.now();   // reached by scrolling or by waiting: hold, then move on
+  }
+  let neverMoved = 0;
+  function neverIdle() {
+    if (!never || autoScrolling || !never.classList.contains('p1')) return;
+    const now = Date.now();
+    if (now - lastScroll < 1200) return;
+    if (!never.classList.contains('p2')) {                                    // words: stagger (0.7 s) + reading time
+      if (now - neverSince > 700 + readMs('Tomorrow never comes.')) { neverAuto = true; onNever(); neverMoved = now; }
+      return;
+    }
+    const pauseSec = document.querySelector('.pause');                       // pause button: a short hold, then move on
+    if (pauseSec && neverMoved && now - neverMoved > 1800) {
+      neverMoved = 0;
+      autoScrollTo(pauseSec.getBoundingClientRect().top + window.scrollY - 72, 1500);
+    }
+  }
+
   let ticking = false;
   function onScroll() {
     if (ticking) return; ticking = true;
-    requestAnimationFrame(() => { onNight(); onPause(); onGrid(); onStage(); ticking = false; });
+    requestAnimationFrame(() => { onNight(); onNever(); onPause(); onGrid(); onStage(); ticking = false; });
   }
   if (reduce) {
     cells.forEach((c) => c.classList.add('on'));
@@ -154,6 +244,7 @@
   } else {
     onScroll(); window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', () => { momentNow = -1; onScroll(); });
     setInterval(nightIdle, 400);
+    setInterval(neverIdle, 300);
   }
 
   /* Pricing: monthly · 90 days · yearly */
