@@ -2,6 +2,10 @@
 
 Newest first.
 
+## v1.3.1 · 28 Nov 2026 — pitch deck fixes
+- `deck/deck.css`: the pause-screen phone is wider and tighter so its last line no longer spills out of the phone; cards on the blue beta slide use dark text (they were near-white on white).
+- `deck/slides/pause.html`: "18 of 30 min today" (shorter line).
+
 ## v1.3 · 28 Nov 2026 — logo, brand names, deck
 - `site/index.html`, `terms.html`, `privacy.html`: day-grid logo in the menu, footer and browser tab.
 - `site/index.html`, `site/main.js`: "social media" instead of a named app; notifications labelled by app type.

@@ -45,14 +45,14 @@ p{font-size:32px;line-height:1.4;margin:0;color:var(--body)}
 .stagger>*:nth-child(2){animation-delay:.15s}.stagger>*:nth-child(3){animation-delay:.3s}.stagger>*:nth-child(4){animation-delay:.45s}.stagger>*:nth-child(5){animation-delay:.6s}
 
 /* phone mock for the pause screen */
-.phone{box-sizing:border-box;width:420px;height:824px;border-radius:56px;background:#0B0D18;padding:22px;box-shadow:0 30px 80px rgba(7,7,13,.35)}
-.screen{box-sizing:border-box;height:100%;border-radius:40px;background:#F3F4F7;padding:48px 32px 32px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.phone{box-sizing:border-box;flex:none;width:500px;height:824px;border-radius:56px;background:#0B0D18;padding:22px;box-shadow:0 30px 80px rgba(7,7,13,.35)}
+.screen{box-sizing:border-box;height:100%;border-radius:40px;background:#F3F4F7;padding:44px 28px 28px;display:flex;flex-direction:column;align-items:center;gap:12px;overflow:hidden}
 .screen .cap{font-size:24px;color:#6A6E86}
 .screen .big{font-family:Geist,Arial,sans-serif;font-size:34px;font-weight:600;color:var(--ink);text-align:center;line-height:1.2}
-.orb{flex:none;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,#8296FF 0%,#3350F0 70%);opacity:.9;margin:14px 0;animation:breathe 4s ease-in-out infinite}
+.orb{flex:none;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#8296FF 0%,#3350F0 70%);opacity:.9;margin:8px 0;animation:breathe 4s ease-in-out infinite}
 @keyframes breathe{50%{transform:scale(.82)}}
 .screen .quote{font-size:24px;color:var(--ink);font-style:italic;text-align:center}
-.btn{width:100%;border-radius:20px;padding:16px 0;text-align:center;font-size:24px;font-weight:600}
+.btn{box-sizing:border-box;width:100%;border-radius:18px;padding:14px 12px;line-height:1.25;text-align:center;font-size:24px;font-weight:600}
 .btn.pri{background:var(--accent);color:#fff}
 .btn.ghost{background:var(--soft);color:var(--accent)}
 .btn.line{color:#6A6E86;background:transparent}
@@ -77,3 +77,8 @@ td.y{color:var(--accent);font-weight:600}
 .dot.todo{background:var(--accent);opacity:.25}
 .dark .dot{background:var(--lav)}.dark .dot.today{background:transparent;border-color:var(--lav)}
 .dark .tick{color:var(--bodyd)}.dark .tick b{color:#F3F4F7}
+
+/* cards on a blue slide keep dark text (the slide's white text is for the blue background) */
+.blue .card h3{color:var(--ink)}
+.blue .card p{color:var(--body)}
+.blue .card .num{color:var(--accent)}

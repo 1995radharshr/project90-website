@@ -1,9 +1,10 @@
 # Project 90 — website, logo and beta pitch
 
-## Current version: website v1.3 · 28 Nov 2026
+## Current version: website v1.3.1 · 28 Nov 2026
 The marketing website for Project 90, the Android app that pauses the apps you lose time to and turns the time you get back into habits, 90 days at a time. The app itself lives in [1995radharshr/Project90](https://github.com/1995radharshr/Project90).
 
 ### Latest updates
+- **Pitch deck fixes:** the pause-screen phone fits its content, and the beta slide's cards are readable.
 - **New logo:** a 3 × 3 grid of days (five done, today outlined, three to come), in the menu, footer and browser tab.
 - **App and website match:** the app's colours (#3350F0 / #8296FF), Geist for text, the real pause screen and "Your day" sheet, the same plan lists.
 - **No brand names:** the story says "social media"; lock-screen notifications are labelled Social media, Video, Messages and News.
