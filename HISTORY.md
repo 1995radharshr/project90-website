@@ -2,6 +2,9 @@
 
 Newest first.
 
+## v1.3.2 · 28 Nov 2026 — published on GitHub Pages
+- `.github/workflows/pages.yml` (new): publishes `site/` to https://1995radharshr.github.io/project90-website/ on every push to `main`.
+
 ## v1.3.1 · 28 Nov 2026 — pitch deck fixes
 - `deck/deck.css`: the pause-screen phone is wider and tighter so its last line no longer spills out of the phone; cards on the blue beta slide use dark text (they were near-white on white).
 - `deck/slides/pause.html`: "18 of 30 min today" (shorter line).

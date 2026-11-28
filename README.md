@@ -10,6 +10,9 @@ The marketing website for Project 90, the Android app that pauses the apps you l
 - **No brand names:** the story says "social media"; lock-screen notifications are labelled Social media, Video, Messages and News.
 - **Animated logo** and the **beta pitch deck** added.
 
+## Live site
+https://1995radharshr.github.io/project90-website/ — published automatically from `site/` on every push to `main` (`.github/workflows/pages.yml`).
+
 ## What's here
 | Folder | What it is |
 | --- | --- |
