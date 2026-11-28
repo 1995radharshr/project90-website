@@ -2,6 +2,9 @@
 
 Newest first.
 
+## v1.5.1 · 28 Nov 2026 — no auto-scroll on screens with words
+- `site/main.js`: screens with text never move on by themselves, so every word can be read: the night scene's beats and "Tomorrow never comes." change only when the visitor scrolls. The one automatic step left is on the wordless pause button: 1 second after the visitor stops, the page glides slowly (2.2 s) to the next section. Any scroll, swipe, click or key press stops it.
+
 ## v1.5 · 28 Nov 2026 — "Tomorrow never comes.", the story plays itself
 - `site/index.html`, `site/styles.css`, `site/main.js`: a full-screen moment after the night scene: "Tomorrow never comes." appears word by word, then turns into the pause button. The pause section no longer has its own pause bars, so the button appears once.
 - `site/main.js`: when a visitor stops scrolling, the story plays itself: each night beat holds for its reading time, then the page glides to "Tomorrow never comes.", the pause button, and the pause section. Any scroll, swipe, click or key press stops it at once. Off when Reduce motion is on.

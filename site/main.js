@@ -89,10 +89,11 @@
   /* If you stop scrolling here for 3 seconds, the night carries on without you:
      the clock keeps moving, one beat every 2.2 seconds, until 1:56. */
   let autoBeat = -1, lastScroll = Date.now(), lastAuto = 0, scrollBeat = 0, scrollP = 0;
-  /* v1.5: the story plays itself when the visitor stops scrolling, paced by how long each line takes to read.
+  /* v1.5.1: no automatic scrolling on screens with words. The only auto-scroll is from the wordless pause button
+     to the next section, 1 s after the visitor stops. (v1.5 played the whole story by itself; too fast to read.)
      Our own smooth scrolling doesn't count as the visitor scrolling; any wheel, touch or key press stops it
      at once and hands control back. */
-  const readMs = (text) => Math.max(1600, 700 + text.split(/\s+/).length * 300);   // ~200 words a minute, plus a beat
+  const readMs = (text) => Math.max(3500, 2000 + text.split(/\s+/).length * 450);   // v1.5.1: slow reading pace, so every word can be read
   let autoScrolling = false, autoAnim = 0;
   const stopAuto = () => { if (autoScrolling) { cancelAnimationFrame(autoAnim); autoScrolling = false; } lastScroll = Date.now(); };
   ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach((ev) => window.addEventListener(ev, stopAuto, { passive: true }));
@@ -145,10 +146,7 @@
     const cur = Math.max(scrollBeat, autoBeat);
     const hold = cur >= 0 ? readMs(beats[cur].l + ' ' + beats[cur].s) : 0;   // v1.5: paced by what's on screen
     if (now - lastAuto < hold) return;
-    if (cur >= beats.length - 1) {                                            // the night is over: on to the next screen
-      if (never) { lastAuto = now; autoScrollTo(never.getBoundingClientRect().top + window.scrollY + 2, 1600); }
-      return;
-    }
+    if (cur >= beats.length - 1) return;   // v1.5.1: the night never scrolls on by itself; the visitor moves on when ready
     autoBeat = cur + 1; lastAuto = now; showNight();
   }
 
@@ -219,15 +217,12 @@
   function neverIdle() {
     if (!never || autoScrolling || !never.classList.contains('p1')) return;
     const now = Date.now();
-    if (now - lastScroll < 1200) return;
-    if (!never.classList.contains('p2')) {                                    // words: stagger (0.7 s) + reading time
-      if (now - neverSince > 700 + readMs('Tomorrow never comes.')) { neverAuto = true; onNever(); neverMoved = now; }
-      return;
-    }
-    const pauseSec = document.querySelector('.pause');                       // pause button: a short hold, then move on
-    if (pauseSec && neverMoved && now - neverMoved > 1800) {
+    if (now - lastScroll < 1000) return;
+    if (!never.classList.contains('p2')) return;   // v1.5.1: the words stay until the visitor scrolls; nothing is auto-advanced
+    const pauseSec = document.querySelector('.pause');                       // pause button (no text): after 1 s, move on
+    if (pauseSec && neverMoved && now - neverMoved > 1000) {
       neverMoved = 0;
-      autoScrollTo(pauseSec.getBoundingClientRect().top + window.scrollY - 72, 1500);
+      autoScrollTo(pauseSec.getBoundingClientRect().top + window.scrollY - 72, 2200);   // a slow, calm glide
     }
   }
 
@@ -243,7 +238,7 @@
     onStage(); window.addEventListener('scroll', () => requestAnimationFrame(onStage), { passive: true });
   } else {
     onScroll(); window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', () => { momentNow = -1; onScroll(); });
-    setInterval(nightIdle, 400);
+    // v1.5.1: the night's words no longer change by themselves (nightIdle off); the visitor scrolls through at their own pace
     setInterval(neverIdle, 300);
   }
 

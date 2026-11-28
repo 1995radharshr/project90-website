@@ -1,10 +1,10 @@
 # Project 90 — website, logo and beta pitch
 
-## Current version: website v1.5 · 28 Nov 2026
+## Current version: website v1.5.1 · 28 Nov 2026
 The marketing website for Project 90, the Android app that pauses the apps you lose time to and turns the time you get back into habits, 90 days at a time. The app itself lives in [1995radharshr/Project90](https://github.com/1995radharshr/Project90).
 
 ### Latest updates
-- **Story plays itself:** a full-screen "Tomorrow never comes." that turns into the pause button; when visitors stop scrolling, the night scene and this moment play on their own, paced by reading time.
+- **Tomorrow never comes:** a full-screen line that turns into the pause button. Text screens move only when the visitor scrolls; the wordless pause button glides on to the next section after 1 second.
 - **Hero:** the story opening refined, a live phone that shows the pause, and a layout that fits the first screen on every device.
 - **Unfinished plans:** tonight's plans are left undone, not crossed out.
 - **Pitch deck fixes:** the pause-screen phone fits its content, and the beta slide's cards are readable.
