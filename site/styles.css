@@ -1,3 +1,12 @@
+/* v1.6: fonts hosted with the site (fonts/), so loading the page sends nothing to Google. SIL Open Font License. */
+@font-face { font-family: 'Big Shoulders Display'; font-weight: 700; font-display: swap; src: url(fonts/big-shoulders-display-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Big Shoulders Display'; font-weight: 800; font-display: swap; src: url(fonts/big-shoulders-display-latin-800-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Big Shoulders Display'; font-weight: 900; font-display: swap; src: url(fonts/big-shoulders-display-latin-900-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Geist'; font-weight: 400; font-display: swap; src: url(fonts/Geist-Regular.woff2) format('woff2'); }
+@font-face { font-family: 'Geist'; font-weight: 500; font-display: swap; src: url(fonts/Geist-Medium.woff2) format('woff2'); }
+@font-face { font-family: 'Geist'; font-weight: 600; font-display: swap; src: url(fonts/Geist-SemiBold.woff2) format('woff2'); }
+@font-face { font-family: 'Geist'; font-weight: 700; font-display: swap; src: url(fonts/Geist-Bold.woff2) format('woff2'); }
+
 /* Project 90 website · v1 prototype
    Visual direction: a night that turns into a day.
    Night (ink, indigo glow) → the pause (pure black) → dawn (indigo into warm amber) → day (paper).
@@ -19,7 +28,7 @@
   --green: #1f8a5b;
   --display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
   --body: Geist, system-ui, sans-serif;          /* the app’s font */
-  --mono: 'Geist Mono', ui-monospace, monospace;
+  --mono: var(--body);   /* v1.6: no code font any more; anything still asking for it gets Geist */
   --wrap: 1200px;
 }
 
@@ -65,7 +74,7 @@ section[id] { scroll-margin-top: 84px; }
   transform: translateY(102%); transition: transform .6s cubic-bezier(.2,.8,.2,1); z-index: 2; }
 .lock.paused .hero-pause { transform: none; }
 .story-cue { max-width: var(--wrap); margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: baseline; padding-top: 28px; padding-bottom: 44px; border-top: 1px solid rgba(255,255,255,.08); color: #c9ccdc; font-size: 16px; text-decoration: none; position: relative; }
-.story-cue:hover span:last-child { color: #fff; }
+@media (hover: hover) { .story-cue:hover span:last-child { color: #fff; } }   /* v1.8: hover only where there is a mouse, so taps don't leave buttons stuck */
 .h2 { font-size: clamp(42px, 5.6vw, 76px); line-height: .95; font-weight: 800; }
 .h3 { font-family: var(--display); font-weight: 800; font-size: clamp(30px, 3vw, 40px); line-height: 1; }
 .label { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
@@ -77,11 +86,11 @@ section[id] { scroll-margin-top: 84px; }
 
 /* ---------- buttons ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 26px; border-radius: 999px; font: 600 16px var(--body); text-decoration: none; border: 0; cursor: pointer; transition: transform .2s, box-shadow .2s, background .2s; }
-.btn:hover { transform: translateY(-2px); }
+@media (hover: hover) { .btn:hover { transform: translateY(-2px); } }   /* v1.8: hover only where there is a mouse, so taps don't leave buttons stuck */
 .btn-light { background: #fff; color: var(--ink); }
-.btn-light:hover { box-shadow: 0 12px 30px -10px rgba(130,150,255,.7); }
+@media (hover: hover) { .btn-light:hover { box-shadow: 0 12px 30px -10px rgba(130,150,255,.7); } }   /* v1.8: hover only where there is a mouse, so taps don't leave buttons stuck */
 .btn-indigo { background: var(--indigo); color: #fff; }
-.btn-indigo:hover { box-shadow: 0 12px 30px -10px rgba(51,80,240,.8); }
+@media (hover: hover) { .btn-indigo:hover { box-shadow: 0 12px 30px -10px rgba(51,80,240,.8); } }   /* v1.8: hover only where there is a mouse, so taps don't leave buttons stuck */
 .btn-ghost { color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.24); }
 .btn-outline { background: #fff; color: var(--ink); border: 1px solid #c9cdda; }
 
@@ -94,7 +103,7 @@ section[id] { scroll-margin-top: 84px; }
 .appicon { width: 34px; height: 34px; flex: none; display: block; }
 .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; }
 .nav-links a:not(.btn) { color: #d5d7e5; text-decoration: none; font-size: 15px; padding: 12px; }
-.nav-links a:not(.btn):hover { color: #fff; }
+@media (hover: hover) { .nav-links a:not(.btn):hover { color: #fff; } }   /* v1.8: hover only where there is a mouse, so taps don't leave buttons stuck */
 .nav-links .btn { min-height: 44px; padding: 0 20px; font-size: 15px; margin-left: 8px; }
 
 /* ---------- 01 hook ---------- */
@@ -437,3 +446,379 @@ section[id] { scroll-margin-top: 84px; }
 
 /* v1.5: the pause section follows the full-screen pause button directly, so it starts closer to the top */
 .pause { padding-top: 8px; }
+
+/* =====================================================================================================
+   v1.6 · Hero redesign (everything below the hero is unchanged)
+   One idea: the feed never stops, until the phone pauses. Same colours and fonts as the rest of the site.
+   Motion, in order: the chapter label, the headline word by word, the line, the card and buttons, the phone
+   rising in. Then one 12-second loop: notifications pile up, one is tapped, the pause slides up and the whole
+   hero goes quiet (the feed stops, a ring breathes out, the pause icon lights up), then it all starts again.
+   ===================================================================================================== */
+
+/* The feed: columns of faint notifications drifting up behind the hero, tilted like a thumb-scrolled list.
+   The fade over it is a still layer on top, so the moving feed never needs repainting. */
+.feed { position: absolute; inset: -30% -8%; display: flex; justify-content: flex-end; gap: 18px; transform: rotate(-9deg); pointer-events: none;
+  opacity: 0; transition: opacity 1.6s ease; }
+.hook.ready .feed { opacity: .55; }
+.hook.hush .feed { opacity: .22; }
+.feed-col { flex: none; width: 230px; contain: layout paint; }
+.feed-track { display: flex; flex-direction: column; gap: 14px; will-change: transform; backface-visibility: hidden; }
+.fp { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 18px; background: rgba(255,255,255,.055); box-shadow: inset 0 0 0 1px rgba(255,255,255,.05); }
+.fp .ic { width: 28px; height: 28px; border-radius: 8px; flex: none; display: grid; place-items: center; opacity: .8; }
+.fp .tx { min-width: 0; display: flex; flex-direction: column; font-size: 12px; line-height: 1.3; color: #a9adc4; }
+.fp .tx b { color: #d5d7e5; font-weight: 600; }
+.fp .tx span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.feed-veil { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, var(--ink) 24%, rgba(7,7,13,.78) 46%, rgba(7,7,13,.1) 74%),
+              linear-gradient(180deg, var(--ink) 0, rgba(7,7,13,0) 20%, rgba(7,7,13,0) 78%, var(--ink) 100%); }
+.hook .wrap { position: relative; z-index: 1; }
+
+/* Opening: the headline rises word by word out of its own line */
+.h1-split .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.h1-split .w > span { display: inline-block; transform: translateY(108%); transition: transform 1s cubic-bezier(.16,1,.3,1) calc(.2s + var(--i) * 70ms); }
+.hook.ready .h1-split .w > span { transform: none; }
+.hook .rise.d2 { animation-delay: .85s; } .hook .rise.d3 { animation-delay: 1s; } .hook .rise.d4 { animation-delay: 1.15s; }
+.rise-phone { opacity: 0; transform: translateY(70px) rotate(4deg) scale(.96); transition: opacity 1s ease .45s, transform 1.3s cubic-bezier(.16,1,.3,1) .45s; }
+.hook.ready .rise-phone { opacity: 1; transform: none; }
+
+/* The phone leans toward the pointer (eased by main.js, so nothing fights a transition) */
+.tilt { position: relative; z-index: 1; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); will-change: transform; }
+.lock-wrap { perspective: 1200px; }
+.lock-wrap::before { transition: opacity 1s ease, transform 1s ease; }
+.hook.hush .lock-wrap::before { opacity: 1; transform: scale(1.35); }
+
+/* Notifications open their own space, so the ones below glide down instead of jumping */
+.notif { overflow: hidden; }
+.hook .notif { animation: drop2 .55s cubic-bezier(.16,1,.3,1) both; opacity: 1; transform: none; }
+@keyframes drop2 { 0% { opacity: 0; max-height: 0; margin-top: -8px; padding-top: 0; padding-bottom: 0; transform: translateY(-10px) scale(.96); } 60% { opacity: 1; } 100% { max-height: 64px; } }
+.notifs { transition: opacity .5s; }
+.notifs.clearing { opacity: 0; }
+
+/* The pause: a ring breathes out from the phone across the hero; the pause icon in the card lights up */
+.hush-ring { position: absolute; left: 50%; top: 50%; width: 300px; height: 300px; margin: -150px 0 0 -150px; border-radius: 50%; pointer-events: none; z-index: 0;
+  box-shadow: 0 0 0 1.5px rgba(130,150,255,.7), inset 0 0 60px rgba(130,150,255,.18); opacity: 0; transform: scale(.6); }
+.hook.hush .hush-ring { animation: hush 2.6s cubic-bezier(.2,.7,.2,1) forwards; }
+@keyframes hush { 0% { opacity: .9; transform: scale(.6); } 100% { opacity: 0; transform: scale(5.5); } }
+.pitch, .pitch-icon { transition: background .5s, border-color .5s, box-shadow .5s; }
+.pitch-icon i { transition: transform .5s cubic-bezier(.34,1.56,.64,1); }
+.hook.hush .pitch { background: rgba(51,80,240,.26); border-color: rgba(130,150,255,.6); }
+.hook.hush .pitch-icon { box-shadow: 0 0 0 6px rgba(51,80,240,.25), 0 0 28px rgba(130,150,255,.7); }
+.hook.hush .pitch-icon i { transform: scaleY(1.2); }
+.hook.hush .clock-blink::after { animation: none; opacity: 0; }
+/* the pause screen's breathing circle sends out soft ripples while it's up */
+.hero-pause .breath { position: relative; }
+.hero-pause .breath::before, .hero-pause .breath::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 2px rgba(130,150,255,.5); opacity: 0; }
+.lock.paused .breath::before { animation: ripple 3s ease-out 1s infinite; }
+.lock.paused .breath::after { animation: ripple 3s ease-out 2.5s infinite; }
+@keyframes ripple { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.8); } }
+
+@media (max-width: 899px) {
+  .feed { inset: -20% -40%; justify-content: center; }
+  .feed-col { width: 190px; }
+  .hook.ready .feed { opacity: .45; }
+  .feed-veil { background: linear-gradient(180deg, var(--ink) 0, rgba(7,7,13,.82) 30%, rgba(7,7,13,.6) 60%, rgba(7,7,13,.25) 100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .h1-split .w > span, .rise-phone { transform: none !important; opacity: 1 !important; }
+  .hook .feed { opacity: .35 !important; }
+  .hook .notif { opacity: 1; }
+}
+
+/* v1.6: no frosted blur on the lock-screen notifications. Behind them is only the lock screen's own gradient, so the
+   blur showed nothing, but it made the browser re-blur the moving feed every frame. */
+.hook .notif { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(255,255,255,.13); }
+/* v1.6: in the hero the grain is a plain layer ("overlay" blending over the moving feed made the browser
+   re-blend the whole screen every frame) */
+.hook.grain::after { mix-blend-mode: normal; opacity: .04; }
+
+/* =====================================================================================================
+   v1.6 · Design audit fixes
+   ===================================================================================================== */
+
+/* Labels: plain, readable text instead of tiny all-caps code text (14 px, sentence case, the app's font) */
+.label { font-family: var(--body); font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.notif time { font-family: var(--body); font-size: 12px; }
+.lock-count { font-family: var(--body); font-size: 12px; letter-spacing: 0; }
+.plan em { font: 600 13px/1 var(--body); letter-spacing: 0; text-transform: none; }
+.price span { font: 15px var(--body); }
+@media (min-width: 900px) and (min-height: 600px) { .stage-index button { font: 600 14px var(--body); letter-spacing: 0; } }
+
+/* Shorter story: the night is 2.3 screens (was 3.2) and Day 23 is 3 (was 4). Each beat still gets its screen. */
+.night { height: 230vh; }
+@media (max-width: 899px) { .night { height: 200vh; } }
+@media (min-width: 900px) and (min-height: 600px) { .js .stage { height: 300vh; } }
+/* phones: Day 23's moments no longer take a full screen each */
+@media (max-width: 899px), (max-height: 599px) { .moment { min-height: 0; padding: 64px 0; } }
+
+/* "Tomorrow never comes." in one colour; the pause button carries the colour */
+.never-line span:nth-child(2) { color: inherit; }
+
+/* The ways in, half-way down the page */
+.mid-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 48px; }
+.mid-cta-day { flex-direction: column; align-items: center; gap: 16px; padding: 56px 0 96px; }
+.mid-cta-day p { font: 800 clamp(30px, 3.4vw, 44px)/1 var(--display); color: #fff; }
+@media (max-width: 480px) { .mid-cta .btn { width: 100%; } }
+
+/* One button for joining: blue, "Join the free beta". Outline buttons are for secondary actions only. */
+.plan-card .btn-outline { border-color: var(--indigo); color: var(--indigo); }
+@media (hover: hover) { .plan-card .btn-outline:hover { background: var(--indigo); color: #fff; } }   /* v1.8: hover only where there is a mouse, so taps don't leave buttons stuck */
+
+/* Pricing: what the longer periods save */
+.period button small { font-size: 12px; font-weight: 600; color: var(--indigo); margin-left: 4px; }
+.period button[aria-pressed="true"] small { color: inherit; opacity: .85; }
+.save { min-height: 1.4em; margin-top: -10px; font-size: 14px; font-weight: 600; color: #1f8a5b !important; }
+.plan-card.dark .save { color: #7FD9AE !important; }
+
+/* Section titles below the story: all left-aligned, one rhythm */
+.join { text-align: left; }
+.join .wrap { align-items: flex-start; }
+.join form { justify-content: flex-start; }
+.join .form-note { text-align: left; }
+.data > :first-child { flex: 1 1 100% !important; }
+.faq { max-width: var(--wrap); }
+.faq > div, .faq details { max-width: 840px; }
+
+/* 44 px tap targets: questions, footer links, the privacy link */
+.faq details { padding: 4px 0; }
+.faq summary { min-height: 44px; display: flex; align-items: center; padding: 10px 0; }
+.faq details p { padding-bottom: 16px; }
+.footer a { display: inline-flex; align-items: center; min-height: 44px; }
+.data a[href="privacy.html"] { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Reduce motion: nothing pinned. The night shows its final frame once; Day 23 shows all four moments. */
+@media (prefers-reduced-motion: reduce) {
+  .night { height: auto; }
+  .night-pin { position: relative; height: auto; padding: 120px 0 80px; }
+  .js .stage { height: auto !important; }
+  .js .stage-pin { position: relative !important; height: auto !important; }
+  .js .stage .moment { position: relative !important; inset: auto !important; padding: 64px 0 !important; opacity: 1 !important; transform: none !important; pointer-events: auto !important; border-top: 1px solid rgba(255,255,255,.14) !important; }
+  .js .stage-index { display: none !important; }
+}
+/* v1.6.1 fix: 44 px menu links, but only where the links show (on phones the bar keeps just the logo and the button) */
+.nav-links a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 760px) { .nav-links a:not(.btn) { display: none; } }
+.nav .brand b, .nav .nav-links .btn { white-space: nowrap; }
+.hook .h1 { text-wrap: balance; }   /* v1.6: no single word left alone on the last line */
+
+/* =====================================================================================================
+   v1.6.1 · Calm pass: smoother motion, easier reading, more room to breathe
+   One motion language everywhere: a soft ease-out, about a second long, small distances, nothing bouncing.
+   ===================================================================================================== */
+:root { --calm: cubic-bezier(.22, 1, .36, 1); }
+
+/* Reveals: shorter distance, softer ease. Groups (cards, plans, features) arrive one after another. */
+.js .reveal { transform: translateY(18px); transition: opacity 1s var(--calm), transform 1.1s var(--calm); }
+.js .reveal.in-view { transform: none; }
+.does.reveal, .features.reveal, .plans-grid.reveal, .data-grid.reveal { opacity: 1; transform: none; }
+.js .does.reveal > *, .js .features.reveal > *, .js .plans-grid.reveal > *, .js .data-grid.reveal > * { opacity: 0; transform: translateY(16px); transition: opacity .9s var(--calm), transform 1s var(--calm); }
+.js .reveal.in-view > * { opacity: 1; transform: none; }
+.js .reveal.in-view > :nth-child(2) { transition-delay: .1s; }
+.js .reveal.in-view > :nth-child(3) { transition-delay: .2s; }
+.js .reveal.in-view > :nth-child(4) { transition-delay: .3s; }
+
+/* Hero: a quieter background and a gentler pause moment */
+.hook.ready .feed { opacity: .32; }
+.hook.hush .feed { opacity: .14; transition: opacity 2s ease; }
+.clock-blink::after { animation: none; opacity: .7; }          /* no blinking cursor: one less thing moving */
+.hook.hush .hush-ring { animation: hush 3.6s var(--calm) forwards; }
+.hush-ring { box-shadow: 0 0 0 1px rgba(130,150,255,.5), inset 0 0 50px rgba(130,150,255,.12); }
+.hook .notif { animation-duration: .8s; animation-timing-function: var(--calm); }
+.lock-wrap::before { transition: opacity 1.6s ease, transform 1.6s var(--calm); }
+.hero-pause { transition: transform .9s var(--calm); }
+.pitch, .pitch-icon { transition: background 1s ease, border-color 1s ease, box-shadow 1s ease; }
+@media (max-width: 899px) { .hook.ready .feed { opacity: .26; } }
+
+/* The night: words change with a soft cross-fade */
+.swap { transition: opacity .5s ease, transform .6s var(--calm); }
+
+/* "Tomorrow never comes." is a little shorter, and the pause holds less empty screen */
+.never { height: 190vh; }
+.pause { padding-top: 120px; }
+
+/* Day 23: moments slide a shorter way, more softly */
+@media (min-width: 900px) and (min-height: 600px) {
+  .js .stage .moment { transform: translateY(24px); transition: opacity .8s var(--calm), transform .9s var(--calm); }
+  .js .stage .moment.past { transform: translateY(-24px); }
+}
+
+/* Ninety days: squares fade in, no bouncing */
+.grid90 i { transition: background .6s ease, transform .6s var(--calm); }
+
+/* Reading: body text at least 16 px, lines kept to a comfortable length */
+.does { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 920px; margin: 0 auto; gap: 18px; }
+.does div { padding: 28px 30px; gap: 12px; }
+.does p { font-size: 17px; line-height: 1.6; max-width: 34em; }
+.features p { font-size: 16px; }
+.faq details p { max-width: 62ch; font-size: 17px; line-height: 1.7; }
+.night-sub, .night p { max-width: 34em; }
+.fine { max-width: 72ch; }
+.pricing-head p { max-width: 52ch; }
+.plan-card ul { gap: 12px; }
+.plan-card li { line-height: 1.5; }
+
+/* Room to breathe between the lower sections */
+.section { padding-top: 120px; padding-bottom: 120px; }
+.section + .section { padding-top: 40px; }
+@media (max-width: 899px) { .section { padding-top: 88px; padding-bottom: 88px; } .section + .section { padding-top: 24px; } .does div { padding: 22px; } }
+@media (max-width: 640px) { .does { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .js .reveal > * { opacity: 1 !important; transform: none !important; } }
+.data-grid p, .data-grid dd { font-size: 16px; }
+
+/* =====================================================================================================
+   v1.7 · What similar sites do that we didn't: real screens, how it works in 3 steps, pause rules you can try,
+   the times people lose, proof (research and beta voices), visible badges, clear answers, who's behind it.
+   ===================================================================================================== */
+
+/* How it works in three steps, with real app screens (on the black "What if your phone asked first?" section) */
+.steps3 { list-style: none; margin: 56px 0 0; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); text-align: left; counter-reset: none; }
+.steps3 li { display: flex; flex-direction: column; gap: 12px; }
+.shot { margin: 0 0 10px; align-self: center; width: min(100%, 248px); aspect-ratio: 368 / 822; border-radius: 34px; overflow: hidden; background: #0a0b0e;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 40px 80px -30px rgba(51,80,240,.45); }
+.shot img, .shot video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.step-n { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--indigo); color: #fff; font: 700 15px var(--body); }
+.steps3 .h3 { color: #fff; font-size: clamp(22px, 2vw, 26px); }
+.steps3 p { font-size: 17px; line-height: 1.6; color: #c9ccdc; max-width: 30em; }
+@media (max-width: 899px) {
+  .steps3 { grid-template-columns: 1fr; gap: 56px; max-width: 460px; margin-left: auto; margin-right: auto; }
+  .shot { width: min(72vw, 260px); }
+}
+
+/* The explainer band (light): breathing room between the dark story chapters */
+.explain .section { padding-top: 110px; padding-bottom: 0; }
+.explain .section:last-child { padding-bottom: 120px; }
+.lede-dark { font-size: 19px; line-height: 1.6; color: var(--text-2) !important; max-width: 34em; }
+
+/* Make the pause yours: three real rules, a live preview */
+.yours-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+.yours-copy { display: flex; flex-direction: column; gap: 22px; }
+.rules { display: flex; flex-direction: column; gap: 14px; margin-top: 6px; }
+.rule { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; padding: 14px 0; border-top: 1px solid var(--line); }
+.rule-name { font: 600 17px var(--body); color: var(--ink); }
+.seg { display: inline-flex; padding: 4px; border-radius: 999px; background: #fff; border: 1px solid var(--line); }
+.seg button { min-height: 44px; min-width: 74px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; font: 600 15px var(--body); color: var(--text-3); cursor: pointer; transition: background .5s var(--calm), color .5s var(--calm); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.rule-note { font-size: 15px; max-width: 40em; }
+.mini-pause { justify-self: center; width: min(100%, 320px); aspect-ratio: 320 / 600; border-radius: 40px; padding: 48px 22px 26px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px;
+  background: radial-gradient(120% 70% at 50% 0%, #1b2052, #0a0b0e 70%); color: #fff; box-shadow: 0 40px 80px -30px rgba(10,12,40,.55); }
+.mp-cap { font-size: 13px; color: #a9adc4; }
+.mp-head { font: 700 20px var(--body); }
+.mp-orb { width: 120px; height: 120px; margin: 12px 0; border-radius: 50%; background: radial-gradient(circle at 50% 40%, rgba(130,150,255,.6), rgba(51,80,240,.18) 70%); animation: mpbreath 8s ease-in-out infinite; }
+@keyframes mpbreath { 0%, 100% { transform: scale(.86); } 50% { transform: scale(1.04); } }
+.mp-reason { font: 600 18px/1.4 var(--body); max-width: 15em; }
+.mp-btn { margin-top: auto; width: 100%; padding: 13px; border-radius: 999px; background: #8296ff; color: #0a0b0e; font: 600 14px var(--body); }
+.mp-open { font-size: 14px; color: #c9ccdc; }
+.mp-after { font-size: 13px; color: #a9adc4; }
+.mini-pause b { color: #fff; font-weight: 600; display: inline-block; transition: opacity .4s ease; }
+.mini-pause b.flash { opacity: .2; }
+
+/* The times people lose */
+.use-grid { margin-top: 36px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.use { padding: 24px; border-radius: 22px; background: #fff; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+.use-time { font: 900 30px/1 var(--display); color: var(--indigo); }
+.use p { font-size: 16px; line-height: 1.55; }
+@media (max-width: 1000px) { .use-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .use-grid { grid-template-columns: 1fr; } }
+
+/* Proof: the research, and beta voices */
+.proof-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.research { display: flex; flex-direction: column; gap: 18px; }
+.research p { font-size: 18px; line-height: 1.65; max-width: 36em; }
+.research .research-note { font-size: 15px; padding-left: 14px; border-left: 3px solid var(--indigo); }
+.research-link { font-weight: 600; color: var(--indigo); display: inline-flex; align-items: center; min-height: 44px; }
+.voices { display: flex; flex-direction: column; gap: 14px; }
+.voice { margin: 0; padding: 22px; border-radius: 22px; background: #fff; border: 1px solid var(--line); }
+.voice blockquote { margin: 0 0 10px; font: 600 18px/1.5 var(--body); color: var(--ink); }
+.voice figcaption { font-size: 14px; color: var(--text-3); }
+/* prototype placeholders are drawn so nobody mistakes them for real content */
+.placeholder { outline: 2px dashed #b9c0e6; outline-offset: 4px; border-radius: 6px; }
+.voice.placeholder { outline-offset: -2px; border-color: transparent; background: rgba(255,255,255,.6); }
+.voices-count { font-size: 15px; padding: 6px 8px; align-self: flex-start; }
+
+/* Pricing: the trial and cancelling sit next to the price */
+.risk { margin-top: -8px; font-size: 14px; font-weight: 600; color: var(--text-3) !important; }
+.plan-card.dark .risk { color: #c9ccdc !important; }
+
+/* Sign-up: iPhone waitlist */
+.iphone { flex-basis: 100%; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; color: #c9ccdc; cursor: pointer; }
+.iphone input { width: 20px; height: 20px; accent-color: var(--indigo); }
+
+/* FAQ answers can hold a short list of permissions */
+.faq details p b { color: var(--ink); font-weight: 600; }
+
+/* About and support */
+.about-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.about-grid > div { display: flex; flex-direction: column; gap: 18px; }
+.about-grid p { font-size: 18px; line-height: 1.65; max-width: 36em; }
+.support { padding: 28px; border-radius: 24px; background: #fff; border: 1px solid var(--line); }
+.support .btn { align-self: flex-start; }
+
+@media (max-width: 899px) {
+  .yours-grid, .proof-grid, .about-grid { grid-template-columns: 1fr; }
+  .explain .section { padding-top: 80px; }
+  .explain .section:last-child { padding-bottom: 88px; }
+  .seg button { min-width: 64px; }
+}
+@media (prefers-reduced-motion: reduce) { .shot video { display: none; } .shot:has(video) { background: url(media/pause-poster.jpg) center / cover; } }
+/* v1.7 fixes: the iPhone tick box is a normal checkbox, not a copy of the email field */
+.join .iphone input { flex: none; width: 20px; height: 20px; min-height: 0; padding: 0; margin: 0; border-radius: 5px; background: none; box-shadow: none; }
+.join .iphone { justify-content: flex-start; text-align: left; }
+.about .h2, .yours .h2, .uses .h2, .proof .h2, .join .h2 { text-wrap: balance; }
+/* phones: the four use cases swipe sideways instead of stacking (keeps the page shorter) */
+@media (max-width: 640px) {
+  .use-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; margin-right: calc(-1 * var(--pad, 20px)); -webkit-overflow-scrolling: touch; }
+  .use { scroll-snap-align: start; }
+}
+/* phones: the three steps swipe sideways too, one screen each, so they don't add three phone-heights to the page */
+@media (max-width: 640px) {
+  .steps3 { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%; gap: 18px; max-width: none; margin-right: -20px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; }
+  .steps3 li { scroll-snap-align: start; }
+  .shot { width: min(58vw, 220px); }
+  .steps3::after { content: ""; width: 1px; }
+}
+
+/* =====================================================================================================
+   v1.8 · Review fixes: one unbroken story, the details after it, and a page that feels native on a phone
+   ===================================================================================================== */
+
+/* "Why a pause works" now closes the story, right before sign-up, in the night colours */
+.proof-night { max-width: none; margin: 0; background: var(--ink); color: #fff; padding: 40px max(var(--pad, 20px), calc((100% - 1100px) / 2)) 40px; }
+.proof-night .proof-grid { grid-template-columns: minmax(0, 1fr); max-width: 760px; margin: 0 auto; }
+.proof-night .research { align-items: flex-start; padding: 44px 0 0; border-top: 1px solid rgba(255,255,255,.12); }
+.proof-night .h2 { color: #fff; }
+.proof-night .research p { color: #c9ccdc; }
+.proof-night .research p i { color: #fff; }
+.proof-night .research .research-note { color: var(--muted); border-left-color: var(--lavender); }
+.proof-night .research-link { color: var(--lavender); }
+.proof-night + .join { padding-top: 60px; }
+
+/* Pricing: extras in one line under the plans */
+.extras { margin-top: 22px; font-size: 16px; color: var(--text-2) !important; max-width: 60ch; }
+
+/* Fewer things moving at once: the small pause preview and Day 23's ring sit still
+   (the hero phone and the real pause clip carry the motion) */
+.mp-orb { animation: none; transform: scale(.94); }
+.pause-ring { animation: none; box-shadow: 0 0 0 8px rgba(130,150,255,.12); }
+
+/* The night's caption keeps two lines of room on phones, so the page doesn't nudge when it changes */
+@media (max-width: 899px) { .night-sub { min-height: 3.2em; } }
+
+:root { --pad: 24px; }
+/* Feel native on a phone */
+a, button, summary, label, .seg button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }   /* no grey flash, no tap delay */
+.btn, .seg button, .period button, summary { -webkit-user-select: none; user-select: none; }                     /* long-press doesn't select button text */
+.btn:active { transform: scale(.97); transition-duration: .08s; }                                                 /* feedback the moment a finger lands */
+.steps3, .use-grid { overscroll-behavior-x: contain; }                                                            /* a hard swipe at the end doesn't trigger "back" */
+/* notched phones held sideways: keep the bar and content clear of the notch */
+.nav .wrap, .wrap { padding-left: max(var(--pad, 20px), env(safe-area-inset-left)); padding-right: max(var(--pad, 20px), env(safe-area-inset-right)); }
+.footer { padding-bottom: max(40px, env(safe-area-inset-bottom)); }
+/* v1.8 refine: hidden blocks stay hidden (a display rule was overriding the hidden attribute) */
+[hidden] { display: none !important; }
+/* Day 63's chip: the habit name never breaks; on narrow phones the "Verified" note moves to its own line */
+.done-chip span:nth-child(2) { white-space: nowrap; }
+@media (max-width: 480px) {
+  .done-chip { flex-wrap: wrap; justify-content: center; border-radius: 22px; padding: 12px 16px; row-gap: 4px; }
+  .done-chip .label { flex-basis: 100%; text-align: center; }
+}
+/* v1.8 refine: "Why a pause works" lines up with the sign-up below it (same width, same left edge) */
+.proof-night { max-width: var(--wrap); margin: 0 auto; background: transparent; }
+.proof-night .proof-grid { margin: 0; }

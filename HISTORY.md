@@ -2,6 +2,24 @@
 
 Newest first.
 
+## v1.8 · 5 Dec 2026 — one unbroken story, accurate claims, native feel on phones
+- `site/index.html`: the story runs unbroken from the hero to sign-up; "Why a pause works" moved right before sign-up; "Make the pause yours" and the use cases moved to the daylight details; "Also in the app" folded into one line under pricing (squads: joining free, creating needs a plan; themes from ₹89).
+- Content: sign-up no longer promises a Google Play invite; photo check-ins removed from the plan list, questions, privacy list and Day 23 (not ready to sell); trial line reads "Cancel during the trial and it ends right away; you're never charged"; the two "does it lock" questions merged; repeated lines trimmed; beta-quote placeholders hidden until there are real quotes.
+- `site/styles.css`: hover effects only with a mouse; no tap flash or tap delay; press feedback; swipe rows don't trigger "back"; notch-safe padding; fades removed from the reference sections; the small pause preview and Day 23's ring sit still; the night caption keeps two lines of room on phones.
+
+## v1.7 · 4 Dec 2026 — what similar sites do that we didn't
+- How it works in 3 steps with real app screens and a 10-second clip of the real pause (`site/media/`, from the app's design prototype, brand names replaced).
+- "Make the pause yours" (the app's real pause rules), "Pause what costs you, when it costs you" (4 use cases), "Why a pause works" (PNAS 2023 study, clearly marked as testing another app).
+- Pricing shows the trial next to each price; three new questions (permissions, switching it off, Digital Wellbeing); iPhone waitlist checkbox; About and Need help section.
+
+## v1.6.1 · 4 Dec 2026 — calm pass
+- One soft motion style everywhere; calmer hero (slower feed, 14-second loop, no blinking cursor); feature cards 2 × 2 with larger text; line lengths capped; more space between the lower sections; the phone menu fixed to one row.
+
+## v1.6 · 4 Dec 2026 — new hero and design-audit fixes
+- Hero: notifications drift behind the hero and stop when the phone pauses; a ring spreads from the phone; one smooth loop on one clock; the phone leans toward the mouse.
+- Sign-up buttons part-way down the page; shorter night and Day 23; one "Join the free beta" button style; readable 14 px labels instead of all-caps code text; numbers only on real sequences; 12-hour times; savings on the pricing toggle; 44 px tap targets; Reduce motion lays everything out still.
+- Fonts hosted with the site (`site/fonts/`), sharing image (`site/og-image.png`).
+
 ## v1.5.2 · 28 Nov 2026 — auto-scroll only on the pause screen, only downward
 - `site/main.js`: fixed the page being pulled back to the pause section while reading Pricing or anything below. The one auto-scroll now fires only while the pause button is on screen, only when the visitor arrived scrolling down, and only ever moves down. Arriving from below, or scrolling up, never triggers it.
 - `site/index.html`, `terms.html`, `privacy.html`: version numbers on the style and script links, so browsers load the new files right away instead of a cached copy.
