@@ -1,6 +1,6 @@
 # Project 90 — website, logo and beta pitch
 
-## Current version: website v1.8 · 5 Dec 2026
+## Current version: website v1.8.1 · 5 Dec 2026
 The marketing website for Project 90, the Android app that pauses the apps you lose time to and turns the time you get back into habits, 90 days at a time. The app itself lives in [1995radharshr/Project90](https://github.com/1995radharshr/Project90).
 
 ### Latest updates

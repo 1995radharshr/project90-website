@@ -2,6 +2,9 @@
 
 Newest first.
 
+## v1.8.1 · 5 Dec 2026 — Wording matches the app
+- `site/index.html`: theme price reads "₹89 each, or ₹67 on Transform" (was "from ₹89"), matching the app. Checked against app v0.2.12: trial cancel rule, Verified sources, squads, pause timings, data location and prices now say the same thing in both. Proofread: no spelling errors found.
+
 ## v1.8 · 5 Dec 2026 — one unbroken story, accurate claims, native feel on phones
 - `site/index.html`: the story runs unbroken from the hero to sign-up; "Why a pause works" moved right before sign-up; "Make the pause yours" and the use cases moved to the daylight details; "Also in the app" folded into one line under pricing (squads: joining free, creating needs a plan; themes from ₹89).
 - Content: sign-up no longer promises a Google Play invite; photo check-ins removed from the plan list, questions, privacy list and Day 23 (not ready to sell); trial line reads "Cancel during the trial and it ends right away; you're never charged"; the two "does it lock" questions merged; repeated lines trimmed; beta-quote placeholders hidden until there are real quotes.
